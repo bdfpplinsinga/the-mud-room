@@ -5,7 +5,7 @@
  * dus geen verzoek naar derden en geen cookiemelding nodig. Ander font: npm i @fontsource-variable/<naam>,
  * vervang de import hieronder en pas --font-sans of --font-heading aan in @theme.
  */
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/hanken-grotesk";
 @plugin "@tailwindcss/typography";
 
 @source "../views";
@@ -16,17 +16,17 @@
  * deze tokens, nooit vaste kleuren of fonts.
  */
 @theme {
-    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
     --font-heading: var(--font-sans);
 
-    --color-primary: oklch(0.55 0.2 260);
-    --color-primary-contrast: oklch(1 0 0);
-    --color-secondary: oklch(0.96 0.02 260);
-    --color-secondary-contrast: oklch(0.25 0.05 260);
-    --color-surface: oklch(1 0 0);
-    --color-surface-muted: oklch(0.97 0 0);
-    --color-ink: oklch(0.22 0 0);
-    --color-ink-muted: oklch(0.45 0 0);
+    --color-primary: oklch(0.44 0.065 170);
+    --color-primary-contrast: oklch(0.99 0.004 160);
+    --color-secondary: oklch(0.93 0.035 165);
+    --color-secondary-contrast: oklch(0.30 0.05 170);
+    --color-surface: oklch(0.99 0.004 160);
+    --color-surface-muted: oklch(0.96 0.012 160);
+    --color-ink: oklch(0.23 0.015 180);
+    --color-ink-muted: oklch(0.46 0.015 180);
     --color-danger: oklch(0.55 0.2 25);
     --color-success: oklch(0.55 0.14 150);
 
