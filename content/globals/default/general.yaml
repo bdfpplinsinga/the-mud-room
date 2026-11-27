@@ -1,7 +1,0 @@
-footer_text: 'The Mud Room brengt keramisten zonder oven en oven-eigenaren in Zuid-Holland bij elkaar.'
-buttons:
-  -
-    id: hb-aanmelden
-    label: 'Meld je aan'
-    variant: primary
-    link: '#aanmelden'
