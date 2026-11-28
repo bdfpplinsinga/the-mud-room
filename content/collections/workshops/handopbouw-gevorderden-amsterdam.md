@@ -2,7 +2,6 @@
 id: workshop-2
 title: 'Handopbouw voor gevorderden'
 slug: handopbouw-gevorderden-amsterdam
-studio: studio-2
 techniek: handopbouw
 niveau: gevorderd
 prijs: 120

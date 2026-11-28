@@ -2,7 +2,6 @@
 id: workshop-1
 title: 'Draaischijf voor beginners'
 slug: draaischijf-voor-beginners-utrecht
-studio: studio-1
 techniek: draaischijf
 niveau: beginner
 prijs: 65

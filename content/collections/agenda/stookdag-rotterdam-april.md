@@ -9,5 +9,4 @@ plaats: Rotterdam
 provincie: zuid_holland
 gratis: false
 prijs: '€ 25 per stoken'
-studio: studio-3
 ---

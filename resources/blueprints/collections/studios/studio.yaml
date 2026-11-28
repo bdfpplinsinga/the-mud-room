@@ -56,6 +56,20 @@ tabs:
       -
         fields:
           -
+            handle: adres
+            field:
+              type: text
+              display: Adres
+              instructions: 'Straat en huisnummer.'
+              width: 66
+          -
+            handle: postcode
+            field:
+              type: text
+              display: Postcode
+              instructions: 'Bijvoorbeeld 1015 RR.'
+              width: 33
+          -
             handle: plaats
             field:
               type: text

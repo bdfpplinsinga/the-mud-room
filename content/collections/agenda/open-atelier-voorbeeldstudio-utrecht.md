@@ -8,5 +8,4 @@ einde: '2027-03-15 17:00'
 plaats: Utrecht
 provincie: utrecht
 gratis: true
-studio: studio-1
 ---

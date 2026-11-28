@@ -19,6 +19,12 @@
                 {{ plaats }}{{ if provincie }}, {{ provincie:label }}{{ /if }}
             </p>
 
+            {{ if adres }}
+                <address class="mt-1 not-italic text-ink-muted">
+                    {{ adres }}{{ if postcode }}, {{ postcode }}{{ /if }} {{ plaats }}
+                </address>
+            {{ /if }}
+
             {{ if faciliteiten }}
                 <ul class="mt-4 flex flex-wrap gap-2" aria-label="Faciliteiten">
                     {{ faciliteiten }}
