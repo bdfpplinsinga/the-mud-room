@@ -191,6 +191,15 @@ fields:
         dynamic:
           display: 'Formulieren & overzichten'
           sets:
+            directory:
+              display: 'Overzicht met filters'
+              instructions: 'Collectie-overzicht met zoekbalk, filterchips en kaartgrid (studios, workshops, agenda).'
+              image: latest_entries.jpg
+              fields:
+                -
+                  import: block_directory
+                -
+                  import: block_settings
             form:
               display: 'Formulier'
               instructions: 'Een formulier, bijvoorbeeld het contactformulier.'

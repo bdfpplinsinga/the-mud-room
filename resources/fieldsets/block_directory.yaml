@@ -1,0 +1,55 @@
+title: 'Blok - Overzicht met filters'
+fields:
+  -
+    handle: heading
+    field:
+      type: text
+      display: Kop
+      localizable: true
+  -
+    handle: heading_level
+    field:
+      type: select
+      display: 'Niveau (SEO)'
+      options:
+        h1: H1
+        h2: H2
+        h3: H3
+      default: h2
+      width: 33
+  -
+    handle: collection
+    field:
+      type: collections
+      display: Collectie
+      instructions: 'Welke collectie wordt getoond (studios, workshops of agenda).'
+      max_items: 1
+      mode: select
+      validate:
+        - required
+  -
+    handle: filters
+    field:
+      type: checkboxes
+      display: Filters
+      instructions: 'Welke filteropties worden getoond. Nog niet functioneel — wordt later uitgewerkt.'
+      options:
+        type: Type
+        provincie: Provincie
+        afstand: Afstand
+        nu_open: 'Nu open'
+        techniek: Techniek
+        niveau: Niveau
+        datum: Datum
+        soort: Soort
+        gratis: Gratis
+  -
+    handle: views
+    field:
+      type: checkboxes
+      display: Weergaven
+      options:
+        lijst: Lijst
+        kaart: Kaart
+      default:
+        - lijst

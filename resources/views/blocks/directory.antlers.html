@@ -1,0 +1,72 @@
+{{#
+    Overzicht met filters: kop, zoekbalk en resultaten als 3-koloms kaartgrid met paginatie.
+    Filters en kaartweergave worden later uitgewerkt; nu toont het blok alle entries gepagineerd.
+    Leest `q` (zoekopdracht) en collectie-specifieke URL-params voor voorfiltering via links.
+#}}
+{{ handle = block:collection:handle ?? block:collection }}
+<x-section :background="block:background" :id="block:anchor">
+    <x-container>
+        {{ if block:heading }}
+            <x-heading :as="block:heading_level" size="2xl">{{ block:heading }}</x-heading>
+        {{ /if }}
+
+        {{# Zoekbalk: stuurt q door als GET-parameter. #}}
+        <form method="get" action="" role="search" class="mt-6 max-w-xl">
+            <div class="flex items-center gap-2 rounded-full bg-surface ring-1 ring-ink/15 focus-within:ring-2 focus-within:ring-primary">
+                <x-icon name="magnifying-glass" size="sm" class="ml-4 shrink-0 text-ink-muted" />
+                <label for="dir-q-{{ block:id }}" class="sr-only">Zoeken</label>
+                <input
+                    id="dir-q-{{ block:id }}"
+                    type="search"
+                    name="q"
+                    value="{{ get:q }}"
+                    placeholder="Zoeken…"
+                    class="min-w-0 grow bg-transparent py-3 text-ink placeholder:text-ink-muted focus:outline-none"
+                />
+                <button type="submit" class="mr-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-contrast transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    Zoeken
+                </button>
+            </div>
+        </form>
+
+        {{ if handle }}
+            {{ collection :from="handle" paginate="24" as="items" }}
+                {{ if items }}
+                    <p class="mt-8 text-sm text-ink-muted">{{ paginate:total_items }} {{ paginate:total_items == 1 ? 'resultaat' : 'resultaten' }}</p>
+                    <ul class="mt-4 grid gap-8 md:grid-cols-3">
+                        {{ items }}
+                            <li>
+                                {{ if handle == 'studios' }}
+                                    {{ partial:cards/studio }}
+                                {{ elseif handle == 'workshops' }}
+                                    {{ partial:cards/workshop }}
+                                {{ elseif handle == 'agenda' }}
+                                    {{ partial:cards/event }}
+                                {{ else }}
+                                    <x-entry-card :url="url" :title="title" :date="date" :image="image" :excerpt="excerpt" class="h-full" />
+                                {{ /if }}
+                            </li>
+                        {{ /items }}
+                    </ul>
+
+                    {{# Paginatie #}}
+                    {{ if paginate:total_pages > 1 }}
+                        <nav aria-label="Paginatie" class="mt-12 flex justify-center gap-2">
+                            {{ if paginate:prev_page }}
+                                <a href="{{ paginate:prev_page }}" class="rounded-full px-4 py-2 text-sm font-medium ring-1 ring-ink/15 hover:bg-surface-muted">← Vorige</a>
+                            {{ /if }}
+                            <span class="rounded-full bg-surface-muted px-4 py-2 text-sm font-medium">
+                                Pagina {{ paginate:current_page }} van {{ paginate:total_pages }}
+                            </span>
+                            {{ if paginate:next_page }}
+                                <a href="{{ paginate:next_page }}" class="rounded-full px-4 py-2 text-sm font-medium ring-1 ring-ink/15 hover:bg-surface-muted">Volgende →</a>
+                            {{ /if }}
+                        </nav>
+                    {{ /if }}
+                {{ else }}
+                    <p class="mt-12 text-ink-muted">Geen resultaten gevonden.</p>
+                {{ /if }}
+            {{ /collection }}
+        {{ /if }}
+    </x-container>
+</x-section>
