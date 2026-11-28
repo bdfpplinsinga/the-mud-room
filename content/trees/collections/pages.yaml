@@ -11,6 +11,11 @@ tree:
     entry: nieuws
   -
     entry: aanmelden
+    children:
+      -
+        entry: aanmelden-studio
+      -
+        entry: aanmelden-event
   -
     entry: over
   -

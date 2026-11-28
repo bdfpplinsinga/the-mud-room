@@ -36,7 +36,7 @@ page_builder:
       -
         id: agenda-2-call_to_action-buttons-1
         label: 'Event aanmelden'
-        link: '/aanmelden#aanmelden'
+        link: /aanmelden/event
         variant: primary
 meta_description: 'Keramiekmarkten, open ateliers, exposities en stookdagen in heel Nederland.'
 seo:

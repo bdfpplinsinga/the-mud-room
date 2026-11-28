@@ -1,0 +1,73 @@
+{{#
+    Formulier met de huisstijl. Gebruikt door het formulierblok en door de claimpagina.
+    Parameters: form_handle, success_message, submit_label (standaard Versturen).
+    Extra (verborgen) velden kunnen als slot worden meegegeven: {{ partial:form … }}<input …>{{ /partial:form }}
+    Velden met `intern: true` in de blueprint zijn alleen voor het control panel en worden niet getoond.
+    Secties met een titel in de blueprint worden als fieldset met legend getoond.
+#}}
+{{# nocache houdt fouten en de bedankmelding werkend als static caching aan staat. #}}
+{{ nocache }}
+    {{# js="alpine": velden met voorwaarden (if) tonen en verbergen zonder herladen. #}}
+    {{ form:create :in="form_handle" js="alpine" class="form-theme mt-10" }}
+        {{ if success }}
+            <div role="status" class="rounded-lg bg-success/10 p-4 font-semibold text-success">
+                {{ success_message ?? 'Bedankt voor je bericht.' }}
+            </div>
+        {{ else }}
+            {{ if errors }}
+                <div role="alert" class="mb-6 rounded-lg bg-danger/10 p-4 text-danger">
+                    <p class="font-semibold">Controleer de gemarkeerde velden.</p>
+                    <ul class="mt-2 list-disc pl-5 text-sm">
+                        {{ errors }}<li>{{ value }}</li>{{ /errors }}
+                    </ul>
+                </div>
+            {{ /if }}
+
+            {{ slot }}
+
+            <div class="space-y-10">
+                {{ sections }}
+                    <fieldset>
+                        {{ if display }}
+                            <legend class="mb-4 font-heading text-lg font-semibold">{{ display }}</legend>
+                        {{ /if }}
+                        <div class="grid gap-6 sm:grid-cols-2">
+                            {{ fields }}
+                                {{ unless intern }}
+                                    {{ span = width && width <= 50 ? 'sm:col-span-1' : 'sm:col-span-2' }}
+                                    <template x-if="{{ show_field }}"><div class="{{ span }}">
+                                        {{# Een toggle heeft zijn eigen inline label. #}}
+                                        {{ if type == 'toggle' }}
+                                        {{ elseif type == 'checkboxes' || type == 'radio' || type == 'multi_choice' }}
+                                            <p class="mb-2 font-semibold">{{ display }}{{ if validate | contains('required') }} <span class="text-danger">*</span>{{ /if }}</p>
+                                        {{ else }}
+                                            <label for="{{ id }}" class="font-semibold">
+                                                {{ display }}{{ if validate | contains('required') }} <span class="text-danger">*</span>{{ /if }}
+                                            </label>
+                                        {{ /if }}
+
+                                        {{ field }}
+
+                                        {{ if instructions }}
+                                            <p id="{{ id }}-instructions" class="mt-2 text-sm text-ink-muted">{{ instructions }}</p>
+                                        {{ /if }}
+                                        {{ if error }}
+                                            <p id="{{ id }}-error" class="mt-2 text-sm text-danger">{{ error }}</p>
+                                        {{ /if }}
+                                    </div></template>
+                                {{ /unless }}
+                            {{ /fields }}
+                        </div>
+                    </fieldset>
+                {{ /sections }}
+            </div>
+
+            {{# Honeypot: onzichtbaar voor mensen, spambots vullen hem in. #}}
+            <div class="hidden" aria-hidden="true">
+                <input type="text" name="{{ honeypot ?? 'honeypot' }}" tabindex="-1" autocomplete="off">
+            </div>
+
+            <x-button type="submit" class="mt-8">{{ submit_label ?? 'Versturen' }}</x-button>
+        {{ /if }}
+    {{ /form:create }}
+{{ /nocache }}

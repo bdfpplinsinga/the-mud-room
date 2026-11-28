@@ -145,7 +145,7 @@ page_builder:
       -
         id: home-7-call_to_action-buttons-2
         label: 'Meld een nieuwe studio aan'
-        link: /aanmelden
+        link: /aanmelden/studio
         variant: ghost
   -
     id: home-8-latest_entries

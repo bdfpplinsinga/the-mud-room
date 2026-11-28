@@ -26,3 +26,9 @@ if (file_exists(resource_path('views/news/feed.antlers.html'))) {
 if (app()->isLocal()) {
     Route::statamic('styleguide', 'styleguide', ['title' => 'Styleguide']);
 }
+
+// Studio claimen: formulier per studio en de bevestigingslink uit de mail. Zie App\Support\StudioClaims.
+Route::get('studios/{slug}/claimen', [\App\Http\Controllers\ClaimController::class, 'create'])->name('claim.create');
+Route::get('claimen/bevestigen/{submission}', [\App\Http\Controllers\ClaimController::class, 'verify'])
+    ->middleware('signed')
+    ->name('claim.verify');

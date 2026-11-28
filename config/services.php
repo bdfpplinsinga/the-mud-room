@@ -28,6 +28,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Lijst met e-mailadressen van studiowebsites (buiten git, AVG). Gebruikt bij het controleren van claims.
+    'mudroom' => [
+        'studio_emails_csv' => env('STUDIO_EMAILS_CSV'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

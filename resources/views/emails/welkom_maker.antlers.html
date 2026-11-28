@@ -1,0 +1,13 @@
+<p>Hoi{{ if naam }} {{ naam }}{{ /if }},</p>
+<p>Goed nieuws: <strong>{{ studio_naam }}</strong> staat nu op jouw naam op The Mud Room. Je profiel krijgt het label <em>Geverifieerd</em> en komt hoger in de lijst met studio's.</p>
+{{ if nieuw }}
+    <p>Stel met de knop hieronder een wachtwoord in. De link is drie dagen geldig.</p>
+    <p><a href="{{ url }}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#1f1a14;color:#ffffff;text-decoration:none;font-weight:600">Wachtwoord instellen</a></p>
+{{ else }}
+    <p>Log in met je bestaande wachtwoord:</p>
+    <p><a href="{{ url }}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#1f1a14;color:#ffffff;text-decoration:none;font-weight:600">Inloggen</a></p>
+{{ /if }}
+<p>Je logt in met <strong>{{ email }}</strong>. Daarna kies je links <em>Studio's</em> en open je je studio. Vul je beschrijving, foto's, aanbod en links aan en klik op Opslaan.</p>
+<p>Bekijk je profiel: <a href="{{ studio_url }}">{{ studio_url }}</a></p>
+<p>Vragen? Antwoord gewoon op deze mail.</p>
+<p>Groet,<br>The Mud Room</p>

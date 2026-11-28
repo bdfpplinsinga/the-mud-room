@@ -1,4 +1,12 @@
-# admin:
-#   title: Administrator
-#   permissions:
-#     - super
+# Makers: eigenaren van een geclaimde studio. Ze bewerken alleen studio's waarvan ze de auteur zijn
+# (zonder "edit other authors studios entries"). Zie App\Support\Makers.
+maker:
+  title: Maker
+  permissions:
+    - 'access cp'
+    - 'view studios entries'
+    - 'edit studios entries'
+    - 'publish studios entries'
+    - 'view assets assets'
+    - 'upload assets assets'
+    - 'edit assets assets'

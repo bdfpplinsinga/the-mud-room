@@ -133,11 +133,26 @@ tabs:
               type: slug
               validate: 'max:200'
           -
-            handle: status
+            handle: claim
             field:
               type: select
-              display: Status
+              display: Claim
               options:
                 ongeclaimd: Ongeclaimd
                 geclaimd: Geclaimd
               default: ongeclaimd
+              instructions: 'Geclaimd: de studio wordt beheerd door de maker zelf en krijgt het label Geverifieerd.'
+          -
+            handle: author
+            field:
+              type: users
+              display: Maker-account
+              instructions: 'Het account dat deze studio mag bewerken. Wordt gezet bij Claim goedkeuren.'
+              max_items: 1
+              mode: select
+              default: false
+          -
+            handle: geclaimd_op
+            field:
+              type: date
+              display: 'Geclaimd op'

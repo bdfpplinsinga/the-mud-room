@@ -21,16 +21,16 @@ tree:
     children:
       -
         id: footer-aanmelden
-        entry: aanmelden
+        entry: aanmelden-studio
         title: 'Studio aanmelden'
       -
         id: footer-claimen
         title: 'Profiel claimen'
-        url: '/aanmelden#aanmelden'
+        url: '/aanmelden#claimen'
       -
         id: footer-event
-        title: 'Workshop of event aanmelden'
-        url: '/aanmelden#aanmelden'
+        title: 'Markt of event aanmelden'
+        entry: aanmelden-event
   -
     id: footer-the-mud-room
     title: 'The Mud Room'

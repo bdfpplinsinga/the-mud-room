@@ -35,8 +35,8 @@ page_builder:
     buttons:
       -
         id: workshops-2-call_to_action-buttons-1
-        label: 'Workshop aanmelden'
-        link: '/aanmelden#aanmelden'
+        label: 'Je studio aanmelden'
+        link: /aanmelden
         variant: primary
 meta_description: 'Keramiekworkshops en -cursussen in heel Nederland, van draaischijf voor beginners tot glazuren mengen.'
 seo:

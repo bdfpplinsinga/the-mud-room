@@ -2,14 +2,20 @@
     Kaart voor studio's, workshops en events. Hele kaart klikbaar (stretched link), zachte schaduw
     en onderstreepte titel bij hover, geen Bekijken-knop.
     Props: url, title, image, price (chip rechtsboven), free (true: chip "Gratis" in secondary),
-           label (chip linksonder, bijvoorbeeld type of niveau). Zonder image toont de kaart <x-placeholder>., meta (één regel onder de titel), class
+           label (chip linksonder, bijvoorbeeld type of niveau), verified (true: chip "Geverifieerd" linksboven). Zonder image toont de kaart <x-placeholder>., meta (één regel onder de titel), class
 #}}
-<article class="{{ ['group relative flex flex-col overflow-hidden rounded-2xl bg-surface text-ink ring-1 ring-ink/10 transition-shadow duration-200 hover:shadow-lg hover:shadow-ink/10 has-focus-visible:ring-2 has-focus-visible:ring-primary', class] | tw_merge }}" {{ attributes:except(['url', 'title', 'image', 'price', 'free', 'label', 'meta', 'class']) }}>
+<article class="{{ ['group relative flex flex-col overflow-hidden rounded-2xl bg-surface text-ink ring-1 ring-ink/10 transition-shadow duration-200 hover:shadow-lg hover:shadow-ink/10 has-focus-visible:ring-2 has-focus-visible:ring-primary', class] | tw_merge }}" {{ attributes:except(['url', 'title', 'image', 'price', 'free', 'label', 'meta', 'verified', 'class']) }}>
     <div class="relative aspect-4/3 overflow-hidden bg-surface-muted">
         {{ if image }}
             <x-picture :image="image" cover sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt="" class="size-full" />
         {{ else }}
             <x-placeholder />
+        {{ /if }}
+        {{ if verified }}
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-xs font-medium text-success shadow-sm">
+                <x-icon name="shield-check" size="sm" />
+                Geverifieerd
+            </span>
         {{ /if }}
         {{ if free }}
             <span class="absolute top-3 right-3 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-contrast ring-1 ring-ink/15">Gratis</span>

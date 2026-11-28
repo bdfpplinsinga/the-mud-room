@@ -25,15 +25,27 @@
                         {{ /if }}
                     </p>
                 {{ /if }}
+                {{ if tijden }}
+                    <p class="mt-1 text-ink-muted">{{ tijden }}</p>
+                {{ /if }}
 
-                {{ if plaats }}
-                    <p class="mt-1 text-ink-muted">{{ plaats }}{{ if provincie }}, {{ provincie:label }}{{ /if }}</p>
+                {{ if locatie || adres || plaats }}
+                    <address class="mt-1 text-ink-muted not-italic">
+                        {{ [locatie, adres] | filter_empty | join(', ') }}{{ if locatie || adres }}<br>{{ /if }}
+                        {{ plaats }}{{ if provincie }}, {{ provincie:label }}{{ /if }}
+                    </address>
+                {{ /if }}
+
+                {{ if beschrijving }}
+                    <p class="mt-6 max-w-prose text-lg">{{ beschrijving | nl2br }}</p>
                 {{ /if }}
 
                 {{ if studio }}
                     <p class="mt-2 text-sm text-ink-muted">
                         Georganiseerd door <a href="{{ studio:url }}" class="text-accent underline underline-offset-4 hover:no-underline">{{ studio:title }}</a>
                     </p>
+                {{ elseif organisator }}
+                    <p class="mt-2 text-sm text-ink-muted">Georganiseerd door {{ organisator }}</p>
                 {{ /if }}
 
                 {{ if link }}

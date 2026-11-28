@@ -37,12 +37,12 @@ page_builder:
       -
         id: studios-2-call_to_action-buttons-1
         label: 'Meld je studio aan'
-        link: /aanmelden
+        link: /aanmelden/studio
         variant: primary
       -
         id: studios-2-call_to_action-buttons-2
         label: 'Claim je profiel'
-        link: '/aanmelden#aanmelden'
+        link: '/aanmelden#claimen'
         variant: ghost
 meta_description: "Ateliers van keramisten, keramiekstudio's en pottenbakkerijen in heel Nederland. Vind mooi handgemaakt keramiek of een plek om zelf te leren."
 seo:

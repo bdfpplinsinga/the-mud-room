@@ -1,4 +1,4 @@
 {{# Kaart voor een studio. Chip linksonder: eerste type (bijvoorbeeld Open atelier). #}}
 {{ first_type = types | first }}
 {{ studio_meta = [plaats, provincie:label] | filter_empty | join(', ') }}
-<x-collection-card :url="url" :title="title" :image="image" :label="first_type:label ?? first_type" :meta="studio_meta" class="h-full" />
+<x-collection-card :url="url" :title="title" :image="image" :label="first_type:label ?? first_type" :meta="studio_meta" :verified="claim == 'geclaimd'" class="h-full" />

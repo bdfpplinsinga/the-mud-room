@@ -1,14 +1,14 @@
 ---
 id: aanmelden
 blueprint: page
-title: 'Studio aanmelden of claimen'
+title: Aanmelden
 page_builder:
   -
     id: aanmelden-1-hero
     type: hero
     enabled: true
     background: none
-    heading: 'Zet je studio op de kaart'
+    heading: 'Zet keramiek op de kaart'
     heading_level: h1
     text:
       -
@@ -16,80 +16,82 @@ page_builder:
         content:
           -
             type: text
-            text: 'Gratis, landelijk en gemaakt voor keramisten. Staat je studio er al op? Claim dan je profiel.'
-    buttons:
-      -
-        id: aanmelden-1-hero-buttons-1
-        label: 'Zoek je studio'
-        link: /studios
-        variant: primary
+            text: 'Meld gratis je studio aan, claim je bestaande profiel of zet een keramiekmarkt of ander event in de agenda. Ook als je geen studio hebt.'
   -
-    id: aanmelden-2-steps
+    id: aanmelden-2-cards
+    type: cards
+    enabled: true
+    background: none
+    heading: 'Wat wil je doen?'
+    variant: standaard
+    cards:
+      -
+        id: aanmelden-2-cards-1
+        title: 'Nieuwe studio aanmelden'
+        description: 'Je atelier, studio of werkplaats staat er nog niet op. Meld hem aan, dan zetten we hem online.'
+        link: /aanmelden/studio
+      -
+        id: aanmelden-2-cards-2
+        title: 'Markt of event aanmelden'
+        description: 'Een keramiekmarkt, open atelierroute, expositie of stookdag. Ook voor organisatoren zonder studio.'
+        link: /aanmelden/event
+      -
+        id: aanmelden-2-cards-3
+        title: 'Je studio claimen'
+        description: 'Staat je studio er al? Zoek hem op en klik op "Is dit jouw studio?" om het profiel zelf te beheren.'
+        link: /studios
+  -
+    id: aanmelden-3-steps
     type: steps
     enabled: true
     background: muted
-    heading: 'Zo werkt het'
+    anchor: claimen
+    heading: 'Zo claim je je studio'
     steps:
       -
-        id: aanmelden-2-steps-steps-1
-        title: 'Zoek je studio of meld een nieuwe aan'
-        description: 'Staat je studio er al, dan claim je het profiel. Anders meld je hem hieronder aan.'
+        id: aanmelden-3-steps-1
+        title: 'Zoek je studio op'
+        description: 'Ga naar de pagina van je studio en klik op "Is dit jouw studio?". Vul je naam en e-mailadres in, het liefst het adres dat op je eigen website staat.'
       -
-        id: aanmelden-2-steps-steps-2
-        title: 'Vul je profiel aan'
-        description: "Foto's, aanbod, faciliteiten, openingstijden en links naar je site en webshop."
+        id: aanmelden-3-steps-2
+        title: 'Bevestig je e-mailadres'
+        description: 'Je krijgt een mail met een link. Daarna bekijken we je claim.'
       -
-        id: aanmelden-2-steps-steps-3
-        title: 'Zet je workshops en events erbij'
-        description: 'Ze verschijnen in de landelijke overzichten en in de agenda.'
+        id: aanmelden-3-steps-3
+        title: 'Beheer je profiel'
+        description: "Na goedkeuring krijg je een eigen inlog. Je profiel krijgt het label Geverifieerd en komt hoger in de lijst."
   -
-    id: aanmelden-3-features
+    id: aanmelden-4-features
     type: features
     enabled: true
     background: none
     heading: 'Wat je krijgt'
     items:
       -
-        id: aanmelden-3-features-items-1
+        id: aanmelden-4-features-items-1
         icon: gift
         title: 'Gratis profiel'
         description: 'Een eigen pagina met je werk, aanbod en openingstijden.'
       -
-        id: aanmelden-3-features-items-2
+        id: aanmelden-4-features-items-2
         icon: map-pin
         title: 'Gevonden worden'
         description: 'Bezoekers zoeken op plaats en aanbod, in heel Nederland.'
       -
-        id: aanmelden-3-features-items-3
+        id: aanmelden-4-features-items-3
         icon: calendar-days
-        title: 'Workshops en events'
-        description: 'Je workshops in de overzichten en je open dagen in de agenda.'
+        title: 'In de agenda'
+        description: 'Markten, open dagen en exposities in de landelijke keramiekagenda.'
       -
-        id: aanmelden-3-features-items-4
+        id: aanmelden-4-features-items-4
         icon: arrow-top-right-on-square
         title: 'Bezoekers naar je eigen site'
         description: 'Boeken en kopen gaat via jouw site of webshop, zonder commissie.'
   -
-    id: aanmelden-4-form
-    type: form
-    enabled: true
-    background: primary
-    anchor: aanmelden
-    heading: 'Aanmelden of claimen'
-    text:
-      -
-        type: paragraph
-        content:
-          -
-            type: text
-            text: 'Kies wat je wilt aanmelden: een studio (nieuw of claimen), een workshop of een event.'
-    form: aanmelden
-    success_message: 'Bedankt! We bekijken je aanmelding en laten zo snel mogelijk van ons horen.'
-  -
     id: aanmelden-5-faq
     type: faq
     enabled: true
-    background: none
+    background: muted
     heading: 'Veelgestelde vragen'
     items:
       -
@@ -101,7 +103,7 @@ page_builder:
             content:
               -
                 type: text
-                text: 'Niets. Een profiel en het plaatsen van workshops en events zijn gratis.'
+                text: 'Niets. Een profiel, een claim en het aanmelden van events zijn gratis.'
       -
         id: aanmelden-5-faq-items-2
         question: 'Mijn studio staat er al op. Hoe kan dat?'
@@ -112,7 +114,37 @@ page_builder:
               -
                 type: text
                 text: "We hebben studio's toegevoegd op basis van openbare gegevens, zodat bezoekers ze kunnen vinden. Claim je profiel om het zelf te beheren, of laat het ons weten als je liever niet vermeld wordt."
-meta_description: 'Zet je keramiekstudio gratis op The Mud Room, of claim je bestaande profiel.'
+      -
+        id: aanmelden-5-faq-items-3
+        question: 'Hoe weten jullie dat de studio echt van mij is?'
+        answer:
+          -
+            type: paragraph
+            content:
+              -
+                type: text
+                text: 'Je bevestigt eerst je e-mailadres. Daarna kijken we zelf mee: een adres op het domein van je website of het adres dat op je website staat, keuren we het snelst goed. Anders nemen we even contact op.'
+      -
+        id: aanmelden-5-faq-items-4
+        question: 'Kan ik een event aanmelden zonder studio?'
+        answer:
+          -
+            type: paragraph
+            content:
+              -
+                type: text
+                text: 'Ja. Organiseer je een keramiekmarkt, expositie, open atelierroute of iets anders rond keramiek, meld het dan aan via het eventformulier. We zetten het na een korte check in de agenda.'
+      -
+        id: aanmelden-5-faq-items-5
+        question: 'Hoe zet ik mijn workshops erop?'
+        answer:
+          -
+            type: paragraph
+            content:
+              -
+                type: text
+                text: 'Workshops horen bij een studio. Meld je studio aan of claim hem, en stuur ons je workshops via het contactformulier. We zetten ze bij je profiel.'
+meta_description: 'Meld je keramiekstudio gratis aan, claim je profiel of zet een keramiekmarkt of event in de agenda.'
 seo:
-  description: 'Zet je keramiekstudio gratis op The Mud Room, of claim je bestaande profiel.'
+  description: 'Meld je keramiekstudio gratis aan, claim je profiel of zet een keramiekmarkt of event in de agenda.'
 ---

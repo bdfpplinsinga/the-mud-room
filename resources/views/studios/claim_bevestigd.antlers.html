@@ -1,0 +1,13 @@
+{{# Na klikken op de link in de bevestigingsmail van een claim. #}}
+<x-section>
+    <x-container width="narrow">
+        <x-heading as="h1" size="3xl">Bedankt, je e-mailadres is bevestigd</x-heading>
+        <p class="mt-6 text-lg text-ink-muted">
+            We bekijken je claim op <strong class="text-ink">{{ studio_naam }}</strong> zo snel mogelijk.
+            Is alles in orde, dan krijg je een mail met je inlog.
+        </p>
+        {{ if studio }}
+            <x-button :href="studio:url" class="mt-8">Naar {{ studio_naam }}</x-button>
+        {{ /if }}
+    </x-container>
+</x-section>

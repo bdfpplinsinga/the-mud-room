@@ -83,7 +83,14 @@
         {{ /directory_filters }}
 
         {{ if handle }}
-            {{ collection :from="handle" query_scope="directory_filters" paginate="24" as="items" }}
+            {{# Geclaimde (geverifieerde) studio's eerst; andere collecties houden hun eigen volgorde. #}}
+            {{ dir_sort = switch(
+                (handle == 'studios') => 'claim:asc|title:asc',
+                (handle == 'agenda') => 'start:asc',
+                (handle == 'workshops') => 'title:asc',
+                () => 'date:desc'
+            ) }}
+            {{ collection :from="handle" query_scope="directory_filters" :sort="dir_sort" paginate="24" as="items" }}
                 {{ if items }}
                     <p class="mt-8 text-sm text-ink-muted">{{ paginate:total_items }} {{ paginate:total_items == 1 ? 'resultaat' : 'resultaten' }}</p>
                     <ul class="mt-4 grid gap-8 md:grid-cols-3">

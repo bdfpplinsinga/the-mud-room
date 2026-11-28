@@ -1,0 +1,9 @@
+title: 'Studio aanmelden'
+honeypot: website_url
+store: true
+email:
+  -
+    to: '{{ company:email ?? config:mail:from:address }}'
+    reply_to: '{{ email }}'
+    subject: 'Nieuwe studio aangemeld: {{ studio_naam }}'
+    html: emails/form_submission

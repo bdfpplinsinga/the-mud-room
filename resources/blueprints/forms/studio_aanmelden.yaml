@@ -1,0 +1,188 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        display: 'Over de studio'
+        fields:
+          -
+            handle: studio_naam
+            field:
+              type: text
+              display: 'Naam van de studio'
+              validate:
+                - required
+          -
+            handle: types
+            field:
+              type: checkboxes
+              display: 'Wat is het voor plek?'
+              options:
+                maker: 'Atelier van een maker (eigen werk maken en verkopen)'
+                lessen_en_workshops: 'Lessen en workshops'
+                open_atelier: 'Open atelier (vrij werken)'
+                verkoop: 'Verkoop van keramiek'
+                werkplaats: 'Werkplaats (bijvoorbeeld werkplek of oven huren)'
+              validate:
+                - required
+          -
+            handle: beschrijving
+            field:
+              type: textarea
+              display: 'Korte beschrijving'
+              instructions: 'Eén of twee zinnen. Wat maak je, wat bied je aan, voor wie?'
+              character_limit: 300
+          -
+            handle: faciliteiten
+            field:
+              type: checkboxes
+              display: Faciliteiten
+              options:
+                draaischijf: Draaischijf
+                oven_stookservice: 'Oven of stookservice'
+                glazuurruimte: Glazuurruimte
+                werkplek_huren: 'Werkplek huren'
+          -
+            handle: foto
+            field:
+              type: assets
+              display: Foto
+              instructions: 'Optioneel. Een foto van de studio of je werk (jpg of png, max. 8 MB). Alleen foto''s die je zelf mag gebruiken.'
+              container: assets
+              folder: aanmeldingen
+              max_files: 1
+              validate:
+                - image
+                - 'max:8192'
+      -
+        display: Locatie
+        fields:
+          -
+            handle: adres
+            field:
+              type: text
+              display: Adres
+              instructions: 'Straat en huisnummer. Laat leeg als je studio niet te bezoeken is.'
+              autocomplete: street-address
+              width: 50
+          -
+            handle: postcode
+            field:
+              type: text
+              display: Postcode
+              autocomplete: postal-code
+              width: 50
+          -
+            handle: plaats
+            field:
+              type: text
+              display: Plaats
+              autocomplete: address-level2
+              validate:
+                - required
+              width: 50
+          -
+            handle: provincie
+            field:
+              type: select
+              display: Provincie
+              options:
+                drenthe: Drenthe
+                flevoland: Flevoland
+                friesland: Friesland
+                gelderland: Gelderland
+                groningen: Groningen
+                limburg: Limburg
+                noord_brabant: 'Noord-Brabant'
+                noord_holland: 'Noord-Holland'
+                overijssel: Overijssel
+                utrecht: Utrecht
+                zeeland: Zeeland
+                zuid_holland: 'Zuid-Holland'
+              validate:
+                - required
+              width: 50
+      -
+        display: Links
+        fields:
+          -
+            handle: website
+            field:
+              type: text
+              input_type: url
+              display: Website
+              instructions: 'Begin met https://'
+              validate:
+                - url
+                - nullable
+              width: 50
+          -
+            handle: instagram
+            field:
+              type: text
+              display: Instagram
+              instructions: 'Je handle, zonder @.'
+              width: 50
+      -
+        display: 'Over jou'
+        fields:
+          -
+            handle: relatie
+            field:
+              type: radio
+              display: 'Wat is jouw band met de studio?'
+              options:
+                eigenaar: 'Het is mijn studio'
+                medewerker: 'Ik werk er of geef er les'
+                tip: 'Ik tip een studio die ik ken'
+              default: eigenaar
+              validate:
+                - required
+          -
+            handle: name
+            field:
+              type: text
+              display: 'Je naam'
+              autocomplete: name
+              validate:
+                - required
+              width: 50
+          -
+            handle: email
+            field:
+              type: text
+              input_type: email
+              display: E-mailadres
+              instructions: 'Is het jouw studio? Dan krijg je op dit adres je inlog om het profiel zelf bij te houden.'
+              autocomplete: email
+              validate:
+                - required
+                - email
+              width: 50
+          -
+            handle: opmerking
+            field:
+              type: textarea
+              display: 'Wil je nog iets kwijt?'
+          -
+            handle: privacy
+            field:
+              type: toggle
+              display: Privacy
+              inline_label: 'Ik ga akkoord met de verwerking van mijn gegevens volgens de privacyverklaring.'
+              validate:
+                - accepted
+          -
+            handle: afhandeling
+            field:
+              type: text
+              display: Afhandeling
+              intern: true
+              visibility: read_only
+          -
+            handle: entry
+            field:
+              type: text
+              display: 'Omgezet naar entry (ID)'
+              intern: true
+              visibility: read_only

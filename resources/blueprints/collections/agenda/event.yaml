@@ -31,8 +31,21 @@ tabs:
                 expositie: Expositie
                 beurs: Beurs
                 stookdag: Stookdag
+                festival: Festival
+                anders: 'Ander keramiek-event'
               validate:
                 - required
+          -
+            handle: beschrijving
+            field:
+              type: textarea
+              display: Beschrijving
+          -
+            handle: organisator
+            field:
+              type: text
+              display: Organisator
+              instructions: 'Naam van de organisatie. Laat leeg als een gekoppelde studio het organiseert.'
           -
             handle: studio
             field:
@@ -66,6 +79,26 @@ tabs:
               display: Einddatum
               time_enabled: true
               time_seconds_enabled: false
+              width: 50
+          -
+            handle: tijden
+            field:
+              type: text
+              display: Tijden
+              instructions: 'Bijvoorbeeld 10.00 tot 17.00 uur.'
+              width: 50
+          -
+            handle: locatie
+            field:
+              type: text
+              display: Locatie
+              instructions: 'Naam van de plek.'
+              width: 50
+          -
+            handle: adres
+            field:
+              type: text
+              display: Adres
               width: 50
           -
             handle: plaats

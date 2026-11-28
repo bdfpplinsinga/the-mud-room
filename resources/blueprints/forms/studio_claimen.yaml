@@ -1,0 +1,101 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: name
+            field:
+              type: text
+              display: 'Je naam'
+              autocomplete: name
+              validate:
+                - required
+              width: 50
+          -
+            handle: email
+            field:
+              type: text
+              input_type: email
+              display: E-mailadres
+              instructions: 'Gebruik bij voorkeur het adres dat op de website van je studio staat. Dan kunnen we je claim snel goedkeuren. Op dit adres krijg je ook je inlog.'
+              autocomplete: email
+              validate:
+                - required
+                - email
+              width: 50
+          -
+            handle: rol
+            field:
+              type: text
+              display: 'Wat is je rol bij de studio?'
+              instructions: 'Bijvoorbeeld eigenaar, medeoprichter of docent.'
+              validate:
+                - required
+              width: 50
+          -
+            handle: telefoon
+            field:
+              type: text
+              input_type: tel
+              display: Telefoonnummer
+              instructions: 'Optioneel. Alleen voor als we iets willen navragen.'
+              autocomplete: tel
+              width: 50
+          -
+            handle: opmerking
+            field:
+              type: textarea
+              display: 'Hoe kunnen we zien dat dit jouw studio is?'
+              instructions: 'Optioneel. Bijvoorbeeld: je naam staat op de website, of je beheert het Instagram-account van de studio.'
+          -
+            handle: privacy
+            field:
+              type: toggle
+              display: Privacy
+              inline_label: 'Ik ga akkoord met de verwerking van mijn gegevens volgens de privacyverklaring.'
+              validate:
+                - accepted
+          -
+            handle: studio_naam
+            field:
+              type: text
+              display: Studio
+              intern: true
+              visibility: read_only
+          -
+            handle: studio
+            field:
+              type: text
+              display: 'Studio-ID'
+              intern: true
+              visibility: read_only
+          -
+            handle: domein_klopt
+            field:
+              type: text
+              display: 'E-mail op domein van de studiowebsite'
+              intern: true
+              visibility: read_only
+          -
+            handle: adres_op_website
+            field:
+              type: text
+              display: 'Adres staat in onze lijst van de studiowebsite'
+              intern: true
+              visibility: read_only
+          -
+            handle: email_bevestigd
+            field:
+              type: text
+              display: 'E-mailadres bevestigd'
+              intern: true
+              visibility: read_only
+          -
+            handle: afhandeling
+            field:
+              type: text
+              display: Afhandeling
+              intern: true
+              visibility: read_only

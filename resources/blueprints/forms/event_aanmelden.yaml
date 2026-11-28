@@ -1,0 +1,208 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        display: 'Over het event'
+        fields:
+          -
+            handle: soort
+            field:
+              type: select
+              display: 'Wat voor event is het?'
+              options:
+                markt: Keramiekmarkt
+                open_atelier: 'Open atelier of open dag'
+                expositie: Expositie
+                beurs: Beurs
+                stookdag: Stookdag
+                festival: Festival
+                anders: 'Iets anders'
+              validate:
+                - required
+              width: 50
+          -
+            handle: titel
+            field:
+              type: text
+              display: 'Naam van het event'
+              validate:
+                - required
+              width: 50
+          -
+            handle: beschrijving
+            field:
+              type: textarea
+              display: Beschrijving
+              instructions: 'Wat is er te zien of te doen? Hoeveel makers staan er, is er iets bijzonders?'
+              validate:
+                - required
+          -
+            handle: foto
+            field:
+              type: assets
+              display: Foto
+              instructions: 'Optioneel. Een affiche of foto (jpg of png, max. 8 MB).'
+              container: assets
+              folder: aanmeldingen
+              max_files: 1
+              validate:
+                - image
+                - 'max:8192'
+      -
+        display: 'Wanneer en waar'
+        fields:
+          -
+            handle: startdatum
+            field:
+              type: date
+              display: Datum
+              validate:
+                - required
+              width: 50
+          -
+            handle: einddatum
+            field:
+              type: date
+              display: Einddatum
+              instructions: 'Alleen als het event meerdere dagen duurt.'
+              width: 50
+          -
+            handle: tijden
+            field:
+              type: text
+              display: Tijden
+              instructions: 'Bijvoorbeeld 10.00 tot 17.00 uur.'
+              width: 50
+          -
+            handle: locatie
+            field:
+              type: text
+              display: Locatie
+              instructions: 'Naam van de plek, bijvoorbeeld Westergasfabriek.'
+              width: 50
+          -
+            handle: adres
+            field:
+              type: text
+              display: Adres
+              autocomplete: street-address
+              width: 50
+          -
+            handle: plaats
+            field:
+              type: text
+              display: Plaats
+              autocomplete: address-level2
+              validate:
+                - required
+              width: 50
+          -
+            handle: provincie
+            field:
+              type: select
+              display: Provincie
+              options:
+                drenthe: Drenthe
+                flevoland: Flevoland
+                friesland: Friesland
+                gelderland: Gelderland
+                groningen: Groningen
+                limburg: Limburg
+                noord_brabant: 'Noord-Brabant'
+                noord_holland: 'Noord-Holland'
+                overijssel: Overijssel
+                utrecht: Utrecht
+                zeeland: Zeeland
+                zuid_holland: 'Zuid-Holland'
+              validate:
+                - required
+              width: 50
+      -
+        display: 'Toegang en links'
+        fields:
+          -
+            handle: gratis
+            field:
+              type: toggle
+              display: Gratis
+              inline_label: 'Toegang is gratis'
+          -
+            handle: prijs
+            field:
+              type: text
+              display: Toegangsprijs
+              instructions: 'Bijvoorbeeld € 5 of vrije bijdrage.'
+              width: 50
+              unless:
+                gratis: 'equals true'
+          -
+            handle: link
+            field:
+              type: text
+              input_type: url
+              display: 'Website of ticketlink'
+              instructions: 'Begin met https://'
+              validate:
+                - url
+                - nullable
+              width: 50
+      -
+        display: 'Over jou'
+        fields:
+          -
+            handle: organisator
+            field:
+              type: text
+              display: 'Wie organiseert het?'
+              instructions: 'Naam van de organisatie, het collectief of de studio.'
+              validate:
+                - required
+          -
+            handle: name
+            field:
+              type: text
+              display: 'Je naam'
+              autocomplete: name
+              validate:
+                - required
+              width: 50
+          -
+            handle: email
+            field:
+              type: text
+              input_type: email
+              display: E-mailadres
+              instructions: 'Niet zichtbaar op de site. We gebruiken het alleen voor vragen over dit event.'
+              autocomplete: email
+              validate:
+                - required
+                - email
+              width: 50
+          -
+            handle: opmerking
+            field:
+              type: textarea
+              display: 'Wil je nog iets kwijt?'
+          -
+            handle: privacy
+            field:
+              type: toggle
+              display: Privacy
+              inline_label: 'Ik ga akkoord met de verwerking van mijn gegevens volgens de privacyverklaring.'
+              validate:
+                - accepted
+          -
+            handle: afhandeling
+            field:
+              type: text
+              display: Afhandeling
+              intern: true
+              visibility: read_only
+          -
+            handle: entry
+            field:
+              type: text
+              display: 'Omgezet naar entry (ID)'
+              intern: true
+              visibility: read_only

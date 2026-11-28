@@ -1,0 +1,41 @@
+{{# Claimformulier voor één studio (route /studios/{slug}/claimen, App\Http\Controllers\ClaimController). #}}
+<x-container class="pt-6">
+    <a href="{{ studio:url }}" class="text-sm text-accent underline underline-offset-4 hover:no-underline">← Terug naar {{ studio:title }}</a>
+</x-container>
+
+<x-section spacing="sm">
+    <x-container width="narrow">
+        <p class="text-sm font-semibold tracking-wide text-accent uppercase">Studio claimen</p>
+        <x-heading as="h1" size="3xl" class="mt-2">Is {{ studio:title }} jouw studio?</x-heading>
+
+        {{ if geclaimd }}
+            <p class="mt-6 text-lg text-ink-muted">
+                Deze studio is al geclaimd en wordt beheerd door de maker zelf. Klopt dat niet?
+                <a href="/contact" class="text-accent underline underline-offset-4 hover:no-underline">Neem contact met ons op</a>.
+            </p>
+        {{ else }}
+            <p class="mt-6 text-lg text-ink-muted">
+                Claim het profiel, dan beheer je het zelf: foto's, beschrijving, aanbod en links. Gratis.
+            </p>
+
+            <ol class="mt-8 grid gap-4 sm:grid-cols-3">
+                <li class="rounded-2xl bg-surface-muted p-5 ring-1 ring-ink/10">
+                    <p class="font-semibold">1. Vul het formulier in</p>
+                    <p class="mt-1 text-sm text-ink-muted">Het liefst met het e-mailadres van je studio.</p>
+                </li>
+                <li class="rounded-2xl bg-surface-muted p-5 ring-1 ring-ink/10">
+                    <p class="font-semibold">2. Bevestig je e-mail</p>
+                    <p class="mt-1 text-sm text-ink-muted">Je krijgt een mail met een bevestigingslink.</p>
+                </li>
+                <li class="rounded-2xl bg-surface-muted p-5 ring-1 ring-ink/10">
+                    <p class="font-semibold">3. Wij keuren goed</p>
+                    <p class="mt-1 text-sm text-ink-muted">Daarna krijg je je inlog en het label Geverifieerd.</p>
+                </li>
+            </ol>
+
+            {{ partial:form form_handle="studio_claimen" submit_label="Studio claimen" success_message="Bijna klaar! We hebben je een mail gestuurd. Klik op de link in die mail om je e-mailadres te bevestigen." }}
+                <input type="hidden" name="studio" value="{{ studio:id }}">
+            {{ /partial:form }}
+        {{ /if }}
+    </x-container>
+</x-section>

@@ -15,6 +15,13 @@
 
             <x-heading as="h1" size="3xl" class="mt-3">{{ title }}</x-heading>
 
+            {{ if claim == 'geclaimd' }}
+                <p class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1 text-sm font-medium text-success">
+                    <x-icon name="shield-check" size="sm" />
+                    Geverifieerd: beheerd door de studio zelf
+                </p>
+            {{ /if }}
+
             <p class="mt-2 text-ink-muted">
                 {{ plaats }}{{ if provincie }}, {{ provincie:label }}{{ /if }}
             </p>
@@ -100,11 +107,11 @@
                         </div>
                     {{ /if }}
                 </dl>
-                {{ if status == 'ongeclaimd' }}
+                {{ if claim != 'geclaimd' }}
                     <div class="mt-6 rounded-xl bg-surface p-4 text-sm">
                         <p class="font-medium">Is dit jouw studio?</p>
-                        <p class="mt-1 text-ink-muted">Claim je profiel om het zelf te beheren.</p>
-                        <a href="/aanmelden#aanmelden" class="mt-3 inline-block rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-contrast hover:bg-primary/90">Profiel claimen</a>
+                        <p class="mt-1 text-ink-muted">Claim je profiel om het zelf te beheren. Gratis.</p>
+                        <a href="{{ url }}/claimen" class="mt-3 inline-block rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-contrast hover:bg-primary/90">Profiel claimen</a>
                     </div>
                 {{ /if }}
             </aside>

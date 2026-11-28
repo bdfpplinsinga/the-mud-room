@@ -68,6 +68,7 @@ return [
 
         'urls' => [
             '/zoeken',
+            '/claimen/*',
         ],
 
     ],
