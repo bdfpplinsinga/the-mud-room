@@ -1,0 +1,36 @@
+{{#
+    Nieuwsbrief: kop en tekst met een volledig rond e-mailveld met de knop erin, foto rechts.
+    Het formulier post rechtstreeks naar de nieuwsbriefdienst (block:form_action).
+#}}
+<x-section :background="block:background" :id="block:anchor">
+    <x-container class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+            <x-content :block="block" />
+
+            {{ if block:form_action }}
+                {{ field_id = 'newsletter-' + (block:id ?? 'email') }}
+                <form action="{{ block:form_action }}" method="post" class="mt-8 max-w-lg">
+                    <label for="{{ field_id }}" class="sr-only">E-mailadres</label>
+                    <div class="flex items-center gap-2 rounded-full bg-surface p-1.5 text-ink ring-1 ring-ink/15 focus-within:ring-2 focus-within:ring-primary">
+                        <input
+                            id="{{ field_id }}"
+                            type="email"
+                            name="{{ block:email_field ?? 'email' }}"
+                            required
+                            autocomplete="email"
+                            placeholder="Je e-mailadres"
+                            class="min-w-0 grow bg-transparent px-4 py-2 text-ink placeholder:text-ink-muted focus:outline-none"
+                        />
+                        <x-button type="submit" variant="primary" class="shrink-0">Aanmelden</x-button>
+                    </div>
+                </form>
+            {{ /if }}
+        </div>
+
+        {{ if block:image }}
+            <div class="aspect-4/3 overflow-hidden rounded-2xl">
+                <x-picture :image="block:image" cover sizes="(min-width: 1024px) 50vw, 100vw" />
+            </div>
+        {{ /if }}
+    </x-container>
+</x-section>

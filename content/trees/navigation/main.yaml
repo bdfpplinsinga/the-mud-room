@@ -1,10 +1,13 @@
 tree:
   -
-    id: nav-home
-    entry: home
+    id: nav-studios
+    entry: studios
   -
-    id: nav-contact
-    entry: contact
+    id: nav-workshops
+    entry: workshops
+  -
+    id: nav-agenda
+    entry: agenda
   -
     id: nav-nieuws
     entry: nieuws

@@ -23,6 +23,15 @@ fields:
                   import: block_hero
                 -
                   import: block_settings
+            search:
+              display: 'Zoek-hero'
+              instructions: 'Openingsblok met een grote vraag, een zoekbalk (wat en waar) en snelle zoekopdrachten.'
+              image: search.jpg
+              fields:
+                -
+                  import: block_search
+                -
+                  import: block_settings
             text:
               display: 'Tekst'
               instructions: 'Lopende tekst.'
@@ -189,6 +198,15 @@ fields:
               fields:
                 -
                   import: block_form
+                -
+                  import: block_settings
+            newsletter:
+              display: 'Nieuwsbrief'
+              instructions: 'Kop, tekst en een aanmeldveld voor de nieuwsbrief, met een foto ernaast.'
+              image: newsletter.jpg
+              fields:
+                -
+                  import: block_newsletter
                 -
                   import: block_settings
             latest_entries:

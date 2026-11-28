@@ -1,0 +1,32 @@
+title: 'Blok - Zoek-hero'
+fields:
+  -
+    import: heading
+  -
+    import: text
+  -
+    handle: quick_links
+    field:
+      type: grid
+      display: 'Snelle zoekopdrachten'
+      instructions: 'Ronde links onder de zoekbalk, bijvoorbeeld naar een voorgefilterd overzicht.'
+      mode: table
+      max_rows: 6
+      add_row: 'Link toevoegen'
+      localizable: true
+      fields:
+        -
+          handle: label
+          field:
+            type: text
+            display: Tekst
+            validate:
+              - required
+        -
+          handle: link
+          field:
+            type: text
+            display: Link
+            instructions: 'Bijvoorbeeld /workshops?niveau=beginner'
+            validate:
+              - required

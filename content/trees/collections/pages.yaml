@@ -2,10 +2,20 @@ tree:
   -
     entry: home
   -
+    entry: studios
+  -
+    entry: workshops
+  -
+    entry: agenda
+  -
+    entry: nieuws
+  -
+    entry: aanmelden
+  -
+    entry: over
+  -
     entry: contact
   -
     entry: privacyverklaring
   -
     entry: algemene-voorwaarden
-  -
-    entry: nieuws

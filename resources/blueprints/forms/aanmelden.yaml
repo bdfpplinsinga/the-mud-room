@@ -1,0 +1,179 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: soort
+            field:
+              type: radio
+              display: 'Wat wil je aanmelden?'
+              options:
+                studio_nieuw: 'Studio aanmelden'
+                studio_claimen: 'Studio claimen'
+                workshop: Workshop
+                event: Event
+              default: studio_nieuw
+              inline: true
+              validate:
+                - required
+          -
+            handle: name
+            field:
+              type: text
+              display: 'Je naam'
+              autocomplete: name
+              validate:
+                - required
+              width: 50
+          -
+            handle: email
+            field:
+              type: text
+              input_type: email
+              display: E-mailadres
+              autocomplete: email
+              validate:
+                - required
+                - email
+              width: 50
+          -
+            handle: studio_naam
+            field:
+              type: text
+              display: 'Naam van de studio'
+              validate:
+                - required
+              width: 50
+              if:
+                soort: 'contains_any studio_nieuw, studio_claimen, workshop'
+          -
+            handle: plaats
+            field:
+              type: text
+              display: Plaats
+              autocomplete: address-level2
+              validate:
+                - required
+              width: 50
+              if:
+                soort: 'contains_any studio_nieuw, workshop, event'
+          -
+            handle: studio_type
+            field:
+              type: checkboxes
+              display: 'Wat biedt de studio?'
+              options:
+                workshops: 'Lessen en workshops'
+                open_atelier: 'Open atelier'
+                verkoop: Verkoop
+                werkplaats: Werkplaats
+              if:
+                soort: 'equals studio_nieuw'
+          -
+            handle: profiel_link
+            field:
+              type: text
+              input_type: url
+              display: 'Link naar het profiel op The Mud Room'
+              instructions: 'Zoek je studio op en plak de link hier.'
+              validate:
+                - required
+              if:
+                soort: 'equals studio_claimen'
+          -
+            handle: rol
+            field:
+              type: text
+              display: 'Wat is je rol bij de studio?'
+              instructions: 'Bijvoorbeeld eigenaar of docent.'
+              validate:
+                - required
+              width: 50
+              if:
+                soort: 'equals studio_claimen'
+          -
+            handle: titel
+            field:
+              type: text
+              display: Titel
+              validate:
+                - required
+              width: 50
+              if:
+                soort: 'contains_any workshop, event'
+          -
+            handle: event_soort
+            field:
+              type: select
+              display: 'Soort event'
+              options:
+                markt: Markt
+                open_atelier: 'Open atelier'
+                expositie: Expositie
+                beurs: Beurs
+                stookdag: Stookdag
+              width: 50
+              if:
+                soort: 'equals event'
+          -
+            handle: niveau
+            field:
+              type: select
+              display: Niveau
+              options:
+                beginner: Beginner
+                alle: 'Alle niveaus'
+                gevorderd: Gevorderd
+              width: 50
+              if:
+                soort: 'equals workshop'
+          -
+            handle: datum
+            field:
+              type: text
+              display: 'Datum of data'
+              instructions: 'Bijvoorbeeld 14 maart, elke dinsdagavond of doorlopend.'
+              width: 50
+              if:
+                soort: 'contains_any workshop, event'
+          -
+            handle: prijs
+            field:
+              type: text
+              display: Prijs
+              instructions: 'Bijvoorbeeld € 65 per persoon, of gratis.'
+              width: 50
+              if:
+                soort: 'contains_any workshop, event'
+          -
+            handle: site_url
+            field:
+              type: text
+              input_type: url
+              display: 'Website of boekingslink'
+              width: 50
+              if:
+                soort: 'contains_any studio_nieuw, workshop, event'
+          -
+            handle: instagram
+            field:
+              type: text
+              display: Instagram
+              width: 50
+              if:
+                soort: 'contains_any studio_nieuw, studio_claimen'
+          -
+            handle: message
+            field:
+              type: textarea
+              display: 'Wil je nog iets kwijt?'
+          -
+            handle: privacy
+            field:
+              type: toggle
+              display: Privacy
+              inline_label: 'Ik ga akkoord met de verwerking van mijn gegevens volgens de privacyverklaring.'
+              validate:
+                - accepted

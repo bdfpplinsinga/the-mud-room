@@ -1,0 +1,22 @@
+title: 'Blok - Nieuwsbrief'
+fields:
+  -
+    import: content
+  -
+    handle: form_action
+    field:
+      type: text
+      display: 'Aanmeld-URL nieuwsbriefdienst'
+      instructions: 'Het adres waar de nieuwsbriefdienst (bijvoorbeeld Mailchimp of Laposta) aanmeldingen ontvangt. Leeg: het formulier wordt niet getoond.'
+      input_type: url
+      width: 66
+  -
+    handle: email_field
+    field:
+      type: text
+      display: 'Naam e-mailveld'
+      instructions: 'De veldnaam die de dienst verwacht.'
+      default: email
+      width: 33
+  -
+    import: image

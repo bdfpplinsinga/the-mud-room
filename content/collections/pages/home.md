@@ -4,50 +4,178 @@ blueprint: page
 title: Home
 page_builder:
   -
-    id: t1
-    type: text
+    id: home-1-search
+    type: search
     enabled: true
-    width: narrow
+    background: primary
+    heading: 'Waar wil jij met klei aan de slag?'
+    heading_level: h1
     text:
-      -
-        type: heading
-        attrs:
-          level: 2
-        content:
-          -
-            type: text
-            text: Welkom
       -
         type: paragraph
         content:
           -
             type: text
-            text: 'Deze site is gestart vanuit de Systamic starter kit.'
+            text: "Studio's, workshops, open ateliers en keramiekmarkten in heel Nederland."
+    quick_links:
+      -
+        id: home-1-search-quick_links-1
+        label: 'Draaischijf voor beginners'
+        link: '/workshops?niveau=beginner&techniek=draaischijf'
+      -
+        id: home-1-search-quick_links-2
+        label: 'Open atelier dit weekend'
+        link: '/studios?type=open-atelier'
+      -
+        id: home-1-search-quick_links-3
+        label: Stookservice
+        link: '/studios?faciliteit=stookservice'
   -
-    id: c1
-    type: call_to_action
+    id: home-2-cards
+    type: cards
+    enabled: true
+    background: none
+    heading: 'Waar heb je zin in?'
+    cards:
+      -
+        id: home-2-cards-cards-1
+        title: 'Lessen en workshops'
+        link: /workshops
+      -
+        id: home-2-cards-cards-2
+        title: 'Open ateliers'
+        link: '/studios?type=open-atelier'
+      -
+        id: home-2-cards-cards-3
+        title: 'Keramiek kopen'
+        link: '/studios?type=verkoop'
+      -
+        id: home-2-cards-cards-4
+        title: Stookservice
+        link: '/studios?faciliteit=stookservice'
+      -
+        id: home-2-cards-cards-5
+        title: Agenda
+        link: /agenda
+      -
+        id: home-2-cards-cards-6
+        title: 'Voor beginners'
+        link: '/workshops?niveau=beginner'
+  -
+    id: home-3-latest_entries
+    type: latest_entries
     enabled: true
     background: muted
-    anchor: contact
-    eyebrow: 'Klaar om te starten?'
-    heading: 'Neem contact op'
-    heading_level: h2
+    heading: Binnenkort
+    collection: agenda
+    limit: 3
+    buttons:
+      -
+        id: home-3-latest_entries-buttons-1
+        label: 'Bekijk de hele agenda'
+        link: /agenda
+        variant: ghost
+  -
+    id: home-4-latest_entries
+    type: latest_entries
+    enabled: true
+    background: none
+    heading: 'Workshops om te boeken'
+    collection: workshops
+    limit: 3
+    buttons:
+      -
+        id: home-4-latest_entries-buttons-1
+        label: 'Bekijk alle workshops'
+        link: /workshops
+        variant: ghost
+  -
+    id: home-5-latest_entries
+    type: latest_entries
+    enabled: true
+    background: muted
+    heading: 'Ateliers om te bezoeken'
     text:
       -
         type: paragraph
         content:
           -
             type: text
-            text: 'We denken graag met je mee.'
+            text: 'Loop binnen, kijk mee en neem iets moois mee naar huis.'
+    collection: studios
+    limit: 3
     buttons:
       -
-        id: b1
-        label: Contact
-        variant: primary
-        link: 'mailto:info@example.com'
-      -
-        id: b2
-        label: 'Meer lezen'
+        id: home-5-latest_entries-buttons-1
+        label: 'Bekijk alle open ateliers'
+        link: '/studios?type=open-atelier'
         variant: ghost
-        link: 'entry::home'
+  -
+    id: home-6-latest_entries
+    type: latest_entries
+    enabled: true
+    background: none
+    heading: 'Nieuw op The Mud Room'
+    collection: studios
+    limit: 3
+    buttons:
+      -
+        id: home-6-latest_entries-buttons-1
+        label: "Bekijk alle studio's"
+        link: /studios
+        variant: ghost
+  -
+    id: home-7-call_to_action
+    type: call_to_action
+    enabled: true
+    background: primary
+    heading: 'Heb je een studio?'
+    text:
+      -
+        type: paragraph
+        content:
+          -
+            type: text
+            text: 'Grote kans dat je er al op staat. Claim je profiel, vul het aan en zet je workshops en open dagen erbij. Gratis.'
+    buttons:
+      -
+        id: home-7-call_to_action-buttons-1
+        label: 'Zoek je studio'
+        link: /studios
+        variant: secondary
+      -
+        id: home-7-call_to_action-buttons-2
+        label: 'Meld een nieuwe studio aan'
+        link: /aanmelden
+        variant: ghost
+  -
+    id: home-8-latest_entries
+    type: latest_entries
+    enabled: true
+    background: none
+    heading: 'Verhalen uit de klei'
+    collection: news
+    limit: 3
+    buttons:
+      -
+        id: home-8-latest_entries-buttons-1
+        label: 'Alle verhalen'
+        link: /nieuws
+        variant: ghost
+  -
+    id: home-9-newsletter
+    type: newsletter
+    enabled: true
+    background: muted
+    heading: 'Elke maand de keramiekagenda in je mail'
+    text:
+      -
+        type: paragraph
+        content:
+          -
+            type: text
+            text: 'Markten, open ateliers en nieuwe workshops bij jou in de buurt.'
+meta_description: "Vind keramiekstudio's, workshops, open ateliers en keramiekmarkten in heel Nederland."
+seo:
+  description: "Vind keramiekstudio's, workshops, open ateliers en keramiekmarkten in heel Nederland."
 ---

@@ -1,6 +1,6 @@
 ---
 id: nieuws
 blueprint: page
-title: Nieuws
+title: Verhalen
 template: news/index
 ---

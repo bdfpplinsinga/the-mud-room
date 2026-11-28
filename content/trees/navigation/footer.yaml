@@ -1,1 +1,10 @@
-tree: []
+tree:
+  -
+    id: footer-aanmelden
+    entry: aanmelden
+  -
+    id: footer-over
+    entry: over
+  -
+    id: footer-contact
+    entry: contact
