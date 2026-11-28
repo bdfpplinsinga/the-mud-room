@@ -65,6 +65,7 @@ tabs:
               type: checkboxes
               display: 'Wat biedt de studio?'
               options:
+                maker: 'Ik maak en verkoop eigen keramiek'
                 workshops: 'Lessen en workshops'
                 open_atelier: 'Open atelier'
                 verkoop: Verkoop

@@ -8,8 +8,9 @@ page_builder:
     type: directory
     enabled: true
     background: none
-    heading: "Alle keramiekstudio's van Nederland"
+    heading: "Ateliers en keramiekstudio's in heel Nederland"
     heading_level: h1
+    intro: 'Van het atelier van een keramist waar je mooi handgemaakt werk vindt, tot een studio waar je zelf leert draaien. Filter op type om te vinden wat je zoekt.'
     collection: studios
     filters:
       - type
@@ -43,7 +44,7 @@ page_builder:
         label: 'Claim je profiel'
         link: '/aanmelden#aanmelden'
         variant: ghost
-meta_description: "Alle keramiekstudio's, open ateliers en pottenbakkerijen van Nederland. Zoek op plaats, aanbod en faciliteiten."
+meta_description: "Ateliers van keramisten, keramiekstudio's en pottenbakkerijen in heel Nederland. Vind mooi handgemaakt keramiek of een plek om zelf te leren."
 seo:
-  description: "Alle keramiekstudio's, open ateliers en pottenbakkerijen van Nederland. Zoek op plaats, aanbod en faciliteiten."
+  description: "Ateliers van keramisten, keramiekstudio's en pottenbakkerijen in heel Nederland. Vind mooi handgemaakt keramiek of een plek om zelf te leren."
 ---

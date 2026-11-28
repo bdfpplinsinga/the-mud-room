@@ -18,6 +18,13 @@ fields:
       default: h2
       width: 33
   -
+    handle: intro
+    field:
+      type: textarea
+      display: Intro
+      instructions: 'Optioneel. Eén of twee zinnen onder de kop.'
+      localizable: true
+  -
     handle: collection
     field:
       type: collections

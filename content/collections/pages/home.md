@@ -16,7 +16,7 @@ page_builder:
         content:
           -
             type: text
-            text: "Studio's, workshops, open ateliers en keramiekmarkten in heel Nederland."
+            text: "Ateliers van makers, studio's, workshops en keramiekmarkten in heel Nederland."
     quick_links:
       -
         id: home-1-search-quick_links-1
@@ -24,8 +24,8 @@ page_builder:
         link: '/workshops?niveau=beginner&techniek=draaischijf'
       -
         id: home-1-search-quick_links-2
-        label: 'Open atelier dit weekend'
-        link: '/studios?type=open-atelier'
+        label: 'Ateliers van makers'
+        link: '/studios?type=maker'
       -
         id: home-1-search-quick_links-3
         label: Stookservice
@@ -48,8 +48,8 @@ page_builder:
         link: '/studios?type=open-atelier'
       -
         id: home-2-cards-cards-3
-        title: 'Keramiek kopen'
-        link: '/studios?type=verkoop'
+        title: 'Ateliers van makers'
+        link: '/studios?type=maker,verkoop'
       -
         id: home-2-cards-cards-4
         title: Stookservice
@@ -100,14 +100,14 @@ page_builder:
         content:
           -
             type: text
-            text: 'Loop binnen, kijk mee en neem iets moois mee naar huis.'
+            text: 'Keramisten die hun eigen werk maken. Loop binnen, kijk mee en neem iets moois mee naar huis.'
     collection: studios
-    filter: 'type=open-atelier,verkoop'
+    filter: 'type=maker,verkoop'
     buttons:
       -
         id: home-5-latest_entries-buttons-1
-        label: 'Bekijk alle open ateliers'
-        link: '/studios?type=open-atelier'
+        label: 'Bekijk alle ateliers van makers'
+        link: '/studios?type=maker'
         variant: ghost
   -
     id: home-6-latest_entries
@@ -173,7 +173,7 @@ page_builder:
           -
             type: text
             text: 'Markten, open ateliers en nieuwe workshops bij jou in de buurt.'
-meta_description: "Vind keramiekstudio's, workshops, open ateliers en keramiekmarkten in heel Nederland."
+meta_description: "Vind ateliers van keramisten, keramiekstudio's, workshops en keramiekmarkten in heel Nederland."
 seo:
-  description: "Vind keramiekstudio's, workshops, open ateliers en keramiekmarkten in heel Nederland."
+  description: "Vind ateliers van keramisten, keramiekstudio's, workshops en keramiekmarkten in heel Nederland."
 ---

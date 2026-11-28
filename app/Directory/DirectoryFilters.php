@@ -25,6 +25,9 @@ class DirectoryFilters
         'oven' => 'oven_stookservice',
         'workshops' => 'lessen_en_workshops',
         'lessen' => 'lessen_en_workshops',
+        'makers' => 'maker',
+        'atelier' => 'maker',
+        'ateliers' => 'maker',
         'alle' => 'alle_niveaus',
         'markten' => 'markt',
     ];

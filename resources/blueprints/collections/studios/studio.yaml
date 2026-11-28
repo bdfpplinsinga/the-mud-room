@@ -42,7 +42,9 @@ tabs:
             field:
               type: checkboxes
               display: Type
+              instructions: "Atelier van een maker: een keramist die eigen werk maakt (en vaak verkoopt), ook zonder lessen of andere diensten."
               options:
+                maker: 'Atelier van een maker'
                 lessen_en_workshops: 'Lessen en workshops'
                 open_atelier: 'Open atelier'
                 verkoop: Verkoop
