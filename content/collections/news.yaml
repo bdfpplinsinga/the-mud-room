@@ -1,0 +1,12 @@
+title: Nieuws
+route: '/nieuws/{slug}'
+mount: nieuws
+taxonomies:
+  - categorie
+date: true
+date_behavior:
+  past: public
+  future: private
+sort_dir: desc
+template: news/show
+layout: layout

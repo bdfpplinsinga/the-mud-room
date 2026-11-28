@@ -1,0 +1,10 @@
+tree:
+  -
+    id: nav-home
+    entry: home
+  -
+    id: nav-contact
+    entry: contact
+  -
+    id: nav-nieuws
+    entry: nieuws
