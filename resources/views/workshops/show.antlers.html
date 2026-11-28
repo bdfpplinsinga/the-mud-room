@@ -1,0 +1,64 @@
+<x-container class="pt-6">
+    <x-breadcrumbs />
+</x-container>
+
+<article>
+    <x-section spacing="sm">
+        <x-container class="grid gap-12 lg:grid-cols-2">
+            <div>
+                <div class="flex flex-wrap gap-2">
+                    {{ if niveau }}
+                        <x-tag>{{ niveau:label }}</x-tag>
+                    {{ /if }}
+                    {{ if techniek }}
+                        <x-tag>{{ techniek:label ?? techniek }}</x-tag>
+                    {{ /if }}
+                </div>
+
+                <x-heading as="h1" size="3xl" class="mt-3">{{ title }}</x-heading>
+
+                {{ if studio }}
+                    <p class="mt-2 text-ink-muted">
+                        Bij <a href="{{ studio:url }}" class="text-accent underline underline-offset-4 hover:no-underline">{{ studio:title }}</a>
+                        {{ if studio:plaats }}, {{ studio:plaats }}{{ /if }}
+                    </p>
+                {{ elseif plaats }}
+                    <p class="mt-2 text-ink-muted">{{ plaats }}</p>
+                {{ /if }}
+
+                {{ if doorlopend }}
+                    <p class="mt-4 font-medium">Doorlopend</p>
+                {{ elseif sessies }}
+                    <ul class="mt-4 space-y-1 text-sm">
+                        {{ sessies }}
+                            <li>{{ datum | iso_format('dddd D MMMM YYYY') }}</li>
+                        {{ /sessies }}
+                    </ul>
+                {{ /if }}
+
+                {{ if prijs }}
+                    {{ prijs_decimals = prijs == (prijs | floor) ? 0 : 2 }}
+                    <p class="mt-6 text-2xl font-semibold">
+                        € {{ prijs | format_number(prijs_decimals, ',', '.') }}
+                        {{ if prijs_eenheid }}<span class="text-base font-normal text-ink-muted">{{ prijs_eenheid:label }}</span>{{ /if }}
+                    </p>
+                {{ /if }}
+
+                {{ if link }}
+                    <div class="mt-6">
+                        <a href="{{ link }}" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-contrast transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" target="_blank" rel="noopener noreferrer">
+                            Boeken via de studio
+                            <x-icon name="arrow-top-right-on-square" size="sm" />
+                        </a>
+                    </div>
+                {{ /if }}
+            </div>
+
+            {{ if image }}
+                <div class="aspect-4/3 overflow-hidden rounded-2xl">
+                    <x-picture :image="image" cover eager sizes="(min-width: 1024px) 50vw, 100vw" />
+                </div>
+            {{ /if }}
+        </x-container>
+    </x-section>
+</article>

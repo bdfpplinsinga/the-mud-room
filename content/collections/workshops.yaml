@@ -1,0 +1,7 @@
+title: Workshops
+route: '/workshops/{slug}'
+mount: workshops
+template: workshops/show
+layout: layout
+sort_field: title
+sort_dir: asc

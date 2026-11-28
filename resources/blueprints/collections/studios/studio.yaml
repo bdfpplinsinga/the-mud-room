@@ -1,0 +1,120 @@
+title: Studio
+tabs:
+  main:
+    display: Profiel
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Naam
+              validate:
+                - required
+          -
+            handle: image
+            field:
+              type: assets
+              display: 'Hoofdfoto (kaarten)'
+              instructions: "Thumbnail in overzichten. Alleen aangeleverd door de studio zelf."
+              container: assets
+              max_files: 1
+              listable: false
+          -
+            handle: images
+            field:
+              type: assets
+              display: "Overige foto's"
+              instructions: "Alle foto's voor de profielpagina. Alleen aangeleverd door de studio zelf."
+              container: assets
+              max_files: 20
+              listable: false
+          -
+            handle: types
+            field:
+              type: checkboxes
+              display: Type
+              options:
+                lessen_en_workshops: 'Lessen en workshops'
+                open_atelier: 'Open atelier'
+                verkoop: Verkoop
+                werkplaats: Werkplaats
+          -
+            handle: faciliteiten
+            field:
+              type: checkboxes
+              display: Faciliteiten
+              options:
+                draaischijf: Draaischijf
+                oven_stookservice: 'Oven of stookservice'
+                glazuurruimte: Glazuurruimte
+                werkplek_huren: 'Werkplek huren'
+  locatie:
+    display: Locatie
+    sections:
+      -
+        fields:
+          -
+            handle: plaats
+            field:
+              type: text
+              display: Plaats
+              width: 50
+          -
+            handle: provincie
+            field:
+              type: select
+              display: Provincie
+              options:
+                drenthe: Drenthe
+                flevoland: Flevoland
+                friesland: Friesland
+                gelderland: Gelderland
+                groningen: Groningen
+                limburg: Limburg
+                noord_brabant: 'Noord-Brabant'
+                noord_holland: 'Noord-Holland'
+                overijssel: Overijssel
+                utrecht: Utrecht
+                zeeland: Zeeland
+                zuid_holland: 'Zuid-Holland'
+              width: 50
+  links:
+    display: Links
+    sections:
+      -
+        fields:
+          -
+            handle: website
+            field:
+              type: text
+              display: Website
+              input_type: url
+              width: 50
+          -
+            handle: instagram
+            field:
+              type: text
+              display: Instagram
+              instructions: 'Alleen de handle, zonder @.'
+              width: 50
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              validate: 'max:200'
+          -
+            handle: status
+            field:
+              type: select
+              display: Status
+              options:
+                ongeclaimd: Ongeclaimd
+                geclaimd: Geclaimd
+              default: ongeclaimd

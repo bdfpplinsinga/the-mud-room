@@ -1,0 +1,7 @@
+title: "Studio's"
+route: '/studios/{slug}'
+mount: studios
+template: studios/show
+layout: layout
+sort_field: title
+sort_dir: asc

@@ -1,0 +1,128 @@
+title: Event
+tabs:
+  main:
+    display: Event
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Titel
+              validate:
+                - required
+          -
+            handle: image
+            field:
+              type: assets
+              display: Foto
+              container: assets
+              max_files: 1
+              listable: false
+          -
+            handle: soort
+            field:
+              type: select
+              display: Soort
+              options:
+                markt: Keramiekmarkt
+                open_atelier: 'Open atelier'
+                expositie: Expositie
+                beurs: Beurs
+                stookdag: Stookdag
+              validate:
+                - required
+          -
+            handle: studio
+            field:
+              type: entries
+              display: 'Gekoppelde studio'
+              instructions: 'Optioneel: de studio die dit organiseert.'
+              collections:
+                - studios
+              max_items: 1
+              mode: default
+              listable: false
+  datum_locatie:
+    display: 'Datum & locatie'
+    sections:
+      -
+        fields:
+          -
+            handle: start
+            field:
+              type: date
+              display: Begindatum
+              time_enabled: true
+              time_seconds_enabled: false
+              width: 50
+              validate:
+                - required
+          -
+            handle: einde
+            field:
+              type: date
+              display: Einddatum
+              time_enabled: true
+              time_seconds_enabled: false
+              width: 50
+          -
+            handle: plaats
+            field:
+              type: text
+              display: Plaats
+              width: 50
+          -
+            handle: provincie
+            field:
+              type: select
+              display: Provincie
+              options:
+                drenthe: Drenthe
+                flevoland: Flevoland
+                friesland: Friesland
+                gelderland: Gelderland
+                groningen: Groningen
+                limburg: Limburg
+                noord_brabant: 'Noord-Brabant'
+                noord_holland: 'Noord-Holland'
+                overijssel: Overijssel
+                utrecht: Utrecht
+                zeeland: Zeeland
+                zuid_holland: 'Zuid-Holland'
+              width: 50
+  prijs_link:
+    display: 'Prijs & link'
+    sections:
+      -
+        fields:
+          -
+            handle: gratis
+            field:
+              type: toggle
+              display: Gratis
+          -
+            handle: prijs
+            field:
+              type: text
+              display: Prijs
+              instructions: 'Bijvoorbeeld "€ 5" of "Vrije bijdrage". Leeg als gratis of onbekend.'
+              width: 50
+          -
+            handle: link
+            field:
+              type: text
+              display: 'Meer informatie'
+              input_type: url
+              width: 50
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              validate: 'max:200'

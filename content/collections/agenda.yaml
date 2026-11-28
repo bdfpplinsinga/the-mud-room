@@ -1,0 +1,7 @@
+title: Agenda
+route: '/agenda/{slug}'
+mount: agenda
+template: agenda/show
+layout: layout
+sort_field: start
+sort_dir: asc

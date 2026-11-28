@@ -1,0 +1,56 @@
+<x-container class="pt-6">
+    <x-breadcrumbs />
+</x-container>
+
+<article>
+    <x-section spacing="sm">
+        <x-container class="grid gap-12 lg:grid-cols-2">
+            <div>
+                <div class="flex flex-wrap items-center gap-2">
+                    {{ if soort }}
+                        <x-tag>{{ soort:label }}</x-tag>
+                    {{ /if }}
+                    {{ if gratis }}
+                        <x-tag :free="true">Gratis</x-tag>
+                    {{ /if }}
+                </div>
+
+                <x-heading as="h1" size="3xl" class="mt-3">{{ title }}</x-heading>
+
+                {{ if start }}
+                    <p class="mt-4 text-ink-muted">
+                        {{ start | iso_format('dddd D MMMM YYYY') }}
+                        {{ if einde && (einde | format('Y-m-d')) != (start | format('Y-m-d')) }}
+                            – {{ einde | iso_format('D MMMM YYYY') }}
+                        {{ /if }}
+                    </p>
+                {{ /if }}
+
+                {{ if plaats }}
+                    <p class="mt-1 text-ink-muted">{{ plaats }}{{ if provincie }}, {{ provincie:label }}{{ /if }}</p>
+                {{ /if }}
+
+                {{ if studio }}
+                    <p class="mt-2 text-sm text-ink-muted">
+                        Georganiseerd door <a href="{{ studio:url }}" class="text-accent underline underline-offset-4 hover:no-underline">{{ studio:title }}</a>
+                    </p>
+                {{ /if }}
+
+                {{ if link }}
+                    <div class="mt-6">
+                        <a href="{{ link }}" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-contrast transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" target="_blank" rel="noopener noreferrer">
+                            Meer informatie
+                            <x-icon name="arrow-top-right-on-square" size="sm" />
+                        </a>
+                    </div>
+                {{ /if }}
+            </div>
+
+            {{ if image }}
+                <div class="aspect-4/3 overflow-hidden rounded-2xl">
+                    <x-picture :image="image" cover eager sizes="(min-width: 1024px) 50vw, 100vw" />
+                </div>
+            {{ /if }}
+        </x-container>
+    </x-section>
+</article>

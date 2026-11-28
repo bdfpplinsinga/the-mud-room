@@ -1,0 +1,128 @@
+title: Workshop
+tabs:
+  main:
+    display: Workshop
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Titel
+              validate:
+                - required
+          -
+            handle: image
+            field:
+              type: assets
+              display: Foto
+              container: assets
+              max_files: 1
+              listable: false
+          -
+            handle: studio
+            field:
+              type: entries
+              display: Studio
+              instructions: 'Gekoppelde studio (optioneel).'
+              collections:
+                - studios
+              max_items: 1
+              mode: default
+              listable: false
+          -
+            handle: techniek
+            field:
+              type: select
+              display: Techniek
+              options:
+                draaischijf: Draaischijf
+                handopbouw: Handopbouw
+                glazuren: Glazuren
+                raku: Raku
+                overig: Overig
+              width: 50
+          -
+            handle: niveau
+            field:
+              type: select
+              display: Niveau
+              options:
+                beginner: Beginner
+                alle_niveaus: 'Alle niveaus'
+                gevorderd: Gevorderd
+              width: 50
+  datum_prijs:
+    display: 'Datum & prijs'
+    sections:
+      -
+        fields:
+          -
+            handle: doorlopend
+            field:
+              type: toggle
+              display: Doorlopend
+              instructions: 'Vink aan als er geen vaste datum is (cursus op afspraak e.d.).'
+          -
+            handle: sessies
+            field:
+              type: grid
+              display: Sessies
+              instructions: 'Voeg één of meer data toe.'
+              add_row: 'Datum toevoegen'
+              listable: false
+              fields:
+                -
+                  handle: datum
+                  field:
+                    type: date
+                    display: Datum
+                    time_enabled: false
+                    time_seconds_enabled: false
+          -
+            handle: prijs
+            field:
+              type: float
+              display: Prijs
+              instructions: 'Laat leeg als de prijs onbekend is.'
+              width: 50
+          -
+            handle: prijs_eenheid
+            field:
+              type: select
+              display: 'Per'
+              options:
+                per_sessie: 'per sessie'
+                per_serie: 'per serie'
+                per_dag: 'per dag'
+              width: 50
+  locatie_link:
+    display: 'Locatie & link'
+    sections:
+      -
+        fields:
+          -
+            handle: plaats
+            field:
+              type: text
+              display: Plaats
+              width: 50
+          -
+            handle: link
+            field:
+              type: text
+              display: 'Link om te boeken'
+              instructions: 'Verwijst naar de eigen site of webshop van de maker.'
+              input_type: url
+              width: 50
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              validate: 'max:200'
