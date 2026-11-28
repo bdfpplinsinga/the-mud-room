@@ -1,7 +1,8 @@
 {{#
-    Overzicht met filters: kop, zoekbalk en resultaten als 3-koloms kaartgrid met paginatie.
-    Filters en kaartweergave worden later uitgewerkt; nu toont het blok alle entries gepagineerd.
-    Leest `q` (zoekopdracht) en collectie-specifieke URL-params voor voorfiltering via links.
+    Overzicht met filters: kop, zoekbalk, filterkeuzes en actieve filters als chips, resultaten als
+    3-koloms kaartgrid met paginatie. Alle filters staan in de URL (?q=…&type=open-atelier), zodat
+    links en tegels kunnen voorfilteren. Filteren gebeurt in app/Directory/DirectoryFilters.php
+    (query scope en tag `directory_filters`). Kaartweergave volgt later.
 #}}
 {{ handle = block:collection:handle ?? block:collection }}
 <x-section :background="block:background" :id="block:anchor">
@@ -10,27 +11,76 @@
             <x-heading :as="block:heading_level" size="2xl">{{ block:heading }}</x-heading>
         {{ /if }}
 
-        {{# Zoekbalk: stuurt q door als GET-parameter. #}}
-        <form method="get" action="" role="search" class="mt-6 max-w-xl">
-            <div class="flex items-center gap-2 rounded-full bg-surface ring-1 ring-ink/15 focus-within:ring-2 focus-within:ring-primary">
-                <x-icon name="magnifying-glass" size="sm" class="ml-4 shrink-0 text-ink-muted" />
-                <label for="dir-q-{{ block:id }}" class="sr-only">Zoeken</label>
-                <input
-                    id="dir-q-{{ block:id }}"
-                    type="search"
-                    name="q"
-                    value="{{ get:q }}"
-                    placeholder="Zoeken…"
-                    class="min-w-0 grow bg-transparent py-3 text-ink placeholder:text-ink-muted focus:outline-none"
-                />
-                <button type="submit" class="mr-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-contrast transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                    Zoeken
-                </button>
-            </div>
-        </form>
+        {{ nocache }}
+        {{ directory_filters :collection="handle" :enabled="block:filters" }}
+            <form method="get" action="" role="search" class="mt-6" x-data>
+                <div class="flex max-w-xl items-center gap-2 rounded-full bg-surface ring-1 ring-ink/15 focus-within:ring-2 focus-within:ring-primary">
+                    <x-icon name="magnifying-glass" size="sm" class="ml-4 shrink-0 text-ink-muted" />
+                    <label for="dir-q-{{ block:id }}" class="sr-only">Zoeken</label>
+                    <input
+                        id="dir-q-{{ block:id }}"
+                        type="search"
+                        name="q"
+                        value="{{ q }}"
+                        placeholder="Zoeken…"
+                        class="min-w-0 grow bg-transparent py-3 text-ink placeholder:text-ink-muted focus:outline-none"
+                    />
+                    <button type="submit" class="mr-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-contrast transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                        Zoeken
+                    </button>
+                </div>
+
+                {{ if plaats }}
+                    <input type="hidden" name="plaats" value="{{ plaats }}" />
+                {{ /if }}
+
+                {{ if filters }}
+                    <fieldset class="mt-4 flex flex-wrap items-center gap-2">
+                        <legend class="sr-only">Filters</legend>
+                        {{ filters }}
+                            {{ if kind == 'toggle' }}
+                                <label class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-surface px-4 py-2 text-sm ring-1 ring-ink/15 has-checked:bg-secondary has-checked:text-secondary-contrast has-checked:ring-secondary has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary">
+                                    <input type="checkbox" name="{{ param }}" value="ja" class="sr-only" {{ if current }}checked{{ /if }} x-on:change="$el.form.requestSubmit()" />
+                                    {{ options:0:label }}
+                                </label>
+                            {{ else }}
+                                <label for="dir-{{ param }}-{{ block:id }}" class="sr-only">{{ label }}</label>
+                                <select
+                                    id="dir-{{ param }}-{{ block:id }}"
+                                    name="{{ param }}"
+                                    x-on:change="$el.form.requestSubmit()"
+                                    class="{{ current ? 'bg-secondary text-secondary-contrast ring-secondary' : 'bg-surface text-ink ring-ink/15' }} cursor-pointer appearance-none rounded-full py-2 pr-9 pl-4 text-sm ring-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2020%2020%22%20fill=%22currentColor%22%3E%3Cpath%20fill-rule=%22evenodd%22%20d=%22M5.22%208.22a.75.75%200%200%201%201.06%200L10%2011.94l3.72-3.72a.75.75%200%201%201%201.06%201.06l-4.25%204.25a.75.75%200%200%201-1.06%200L5.22%209.28a.75.75%200%200%201%200-1.06Z%22/%3E%3C/svg%3E')] bg-size-[1rem] bg-position-[right_0.75rem_center] bg-no-repeat"
+                                >
+                                    <option value="">{{ label }}: alle</option>
+                                    {{ options }}
+                                        <option value="{{ value }}" {{ if selected }}selected{{ /if }}>{{ label }}</option>
+                                    {{ /options }}
+                                </select>
+                            {{ /if }}
+                        {{ /filters }}
+                        <button type="submit" x-show="false" class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-contrast">Filteren</button>
+                    </fieldset>
+                {{ /if }}
+            </form>
+
+            {{ if active }}
+                <ul class="mt-4 flex flex-wrap items-center gap-2" aria-label="Actieve filters">
+                    {{ active }}
+                        <li>
+                            <a href="{{ remove_url }}" class="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-3 py-1.5 text-sm ring-1 ring-ink/10 hover:ring-ink/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                                {{ label }}
+                                <x-icon name="x-mark" size="sm" />
+                                <span class="sr-only">filter weghalen</span>
+                            </a>
+                        </li>
+                    {{ /active }}
+                    <li><a href="{{ clear_url }}" class="text-sm text-accent underline underline-offset-4 hover:no-underline">Wis alle filters</a></li>
+                </ul>
+            {{ /if }}
+        {{ /directory_filters }}
 
         {{ if handle }}
-            {{ collection :from="handle" paginate="24" as="items" }}
+            {{ collection :from="handle" query_scope="directory_filters" paginate="24" as="items" }}
                 {{ if items }}
                     <p class="mt-8 text-sm text-ink-muted">{{ paginate:total_items }} {{ paginate:total_items == 1 ? 'resultaat' : 'resultaten' }}</p>
                     <ul class="mt-4 grid gap-8 md:grid-cols-3">
@@ -64,9 +114,10 @@
                         </nav>
                     {{ /if }}
                 {{ else }}
-                    <p class="mt-12 text-ink-muted">Geen resultaten gevonden.</p>
+                    <p class="mt-12 text-ink-muted">Niets gevonden met deze filters. Probeer een andere zoekterm of <a href="{{ current_uri }}" class="text-accent underline underline-offset-4 hover:no-underline">wis alle filters</a>.</p>
                 {{ /if }}
             {{ /collection }}
         {{ /if }}
+        {{ /nocache }}
     </x-container>
 </x-section>

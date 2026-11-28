@@ -32,7 +32,7 @@ fields:
     field:
       type: checkboxes
       display: Filters
-      instructions: 'Welke filteropties worden getoond. Nog niet functioneel — wordt later uitgewerkt.'
+      instructions: 'Welke filters worden getoond. Afstand en Nu open werken nog niet (daar zijn coördinaten en openingstijden voor nodig).'
       options:
         type: Type
         provincie: Provincie
