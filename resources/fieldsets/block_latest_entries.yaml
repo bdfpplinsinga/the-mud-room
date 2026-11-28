@@ -18,3 +18,13 @@ fields:
       type: text
       display: Filter
       instructions: 'Optioneel. Alleen entries die hierop passen, zoals in de URL van het overzicht. Bijvoorbeeld type=open-atelier,verkoop (komma = of).'
+  -
+    handle: sort
+    field:
+      type: button_group
+      display: Volgorde
+      instructions: 'Nieuwste eerst sorteert op datum (bij studio''s de datum van aanmelden). Werkt niet voor de agenda, die toont altijd de eerstvolgende events.'
+      options:
+        standaard: Standaard
+        nieuwste: 'Nieuwste eerst'
+      default: standaard

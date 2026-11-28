@@ -116,6 +116,7 @@ page_builder:
     background: none
     heading: 'Nieuw op The Mud Room'
     collection: studios
+    sort: nieuwste
     buttons:
       -
         id: home-6-latest_entries-buttons-1

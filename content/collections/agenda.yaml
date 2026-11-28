@@ -3,5 +3,5 @@ route: '/agenda/{slug}'
 mount: agenda
 template: agenda/show
 layout: layout
-sort_field: start
+sort_by: start
 sort_dir: asc

@@ -1,7 +1,11 @@
 title: "Studio's"
 route: '/studios/{slug}'
 mount: studios
+date: true
+date_behavior:
+  past: public
+  future: public
 template: studios/show
 layout: layout
-sort_field: title
+sort_by: title
 sort_dir: asc
