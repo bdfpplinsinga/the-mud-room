@@ -19,12 +19,6 @@
                 {{ plaats }}{{ if provincie }}, {{ provincie:label }}{{ /if }}
             </p>
 
-            {{ if adres }}
-                <address class="mt-1 not-italic text-ink-muted">
-                    {{ adres }}{{ if postcode }}, {{ postcode }}{{ /if }} {{ plaats }}
-                </address>
-            {{ /if }}
-
             {{ if faciliteiten }}
                 <ul class="mt-4 flex flex-wrap gap-2" aria-label="Faciliteiten">
                     {{ faciliteiten }}
@@ -45,7 +39,14 @@
 
     <x-section>
         <x-container class="grid gap-12 lg:grid-cols-3">
-            <div class="lg:col-span-2">
+            <div class="space-y-12 lg:col-span-2">
+                {{ if beschrijving }}
+                    <div>
+                        <h2 class="mb-3 text-xl font-semibold">Over {{ title }}</h2>
+                        <p class="max-w-prose text-lg text-ink-muted">{{ beschrijving }}</p>
+                    </div>
+                {{ /if }}
+
                 {{# Workshops van deze studio (gefilterd op studio-ID) #}}
                 {{ collection:workshops :studio:is="id" limit="6" as="ws" }}
                     {{ if ws }}
@@ -59,16 +60,48 @@
                 {{ /collection:workshops }}
             </div>
 
-            <aside class="space-y-6 rounded-2xl bg-surface-muted p-6 ring-1 ring-ink/10">
-                <h2 class="font-semibold">Informatie</h2>
-                {{ if website }}
-                    <p><a href="{{ website }}" class="break-all text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">Website</a></p>
-                {{ /if }}
-                {{ if instagram }}
-                    <p><a href="https://instagram.com/{{ instagram }}" class="text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">@{{ instagram }}</a></p>
-                {{ /if }}
+            <aside class="self-start rounded-2xl bg-surface-muted p-6 ring-1 ring-ink/10">
+                <h2 class="font-semibold">Contact en locatie</h2>
+                {{ website_label = website | replace('https://', '') | replace('http://', '') | replace('www.', '') | remove_right('/') }}
+                <dl class="mt-5 space-y-5">
+                    {{ if adres || plaats }}
+                        <div class="flex gap-3">
+                            <x-icon name="map-pin" class="mt-0.5 text-ink-muted" />
+                            <div>
+                                <dt class="text-sm text-ink-muted">Adres</dt>
+                                <dd>
+                                    <address class="not-italic">
+                                        {{ if adres }}{{ adres }}<br>{{ /if }}
+                                        {{ if postcode }}{{ postcode }} {{ /if }}{{ plaats }}
+                                    </address>
+                                    {{ if adres }}
+                                        <a href="https://www.google.com/maps/search/?api=1&query={{ [title, adres, plaats] | join(' ') | urlencode }}" class="mt-1 inline-block text-sm text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">Route plannen</a>
+                                    {{ /if }}
+                                </dd>
+                            </div>
+                        </div>
+                    {{ /if }}
+                    {{ if website }}
+                        <div class="flex gap-3">
+                            <x-icon name="globe-alt" class="mt-0.5 text-ink-muted" />
+                            <div class="min-w-0">
+                                <dt class="text-sm text-ink-muted">Website</dt>
+                                <dd><a href="{{ website }}" class="break-all text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">{{ website_label }}</a></dd>
+                            </div>
+                        </div>
+                    {{ /if }}
+                    {{ if instagram }}
+                        <div class="flex gap-3">
+                            <x-icon name="instagram" variant="socials" class="mt-0.5 text-ink-muted" />
+                            <div class="min-w-0">
+                                <dt class="text-sm text-ink-muted">Instagram</dt>
+                                <dd><a href="https://instagram.com/{{ instagram }}" class="break-all text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">@{{ instagram }}</a></dd>
+                            </div>
+                        </div>
+                    {{ /if }}
+                </dl>
                 {{ if status == 'ongeclaimd' }}
-                    <div class="rounded-xl bg-surface p-4 text-sm">
+                    <div class="mt-6 rounded-xl bg-surface p-4 text-sm">
                         <p class="font-medium">Is dit jouw studio?</p>
                         <p class="mt-1 text-ink-muted">Claim je profiel om het zelf te beheren.</p>
                         <a href="/aanmelden#aanmelden" class="mt-3 inline-block rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-contrast hover:bg-primary/90">Profiel claimen</a>

@@ -13,6 +13,13 @@ tabs:
               validate:
                 - required
           -
+            handle: beschrijving
+            field:
+              type: textarea
+              display: 'Korte beschrijving'
+              instructions: 'Eén of twee zinnen over de studio. Staat bovenaan het profiel.'
+              character_limit: 300
+          -
             handle: image
             field:
               type: assets
