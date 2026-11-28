@@ -1,1 +1,7 @@
-footer_text: 'Een korte omschrijving van het bedrijf.'
+footer_text: 'Alles over keramiek in Nederland: studio''s, workshops, open ateliers en markten.'
+buttons:
+  -
+    id: hb-aanmelden
+    label: 'Meld je studio aan'
+    variant: secondary
+    link: /aanmelden
