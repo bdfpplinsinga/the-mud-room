@@ -102,6 +102,7 @@ page_builder:
             type: text
             text: 'Loop binnen, kijk mee en neem iets moois mee naar huis.'
     collection: studios
+    filter: 'type=open-atelier,verkoop'
     buttons:
       -
         id: home-5-latest_entries-buttons-1

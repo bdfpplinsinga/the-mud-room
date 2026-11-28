@@ -11,6 +11,11 @@
             {{ collection :from="handle" limit="3" sort="start:asc" start:is_future="true" as="items" }}
                 {{ partial:cards/grid }}
             {{ /collection }}
+        {{ elseif block:filter }}
+            {{# Vaste filter uit het blok, zelfde syntax als de URL van het overzicht (type=open-atelier,verkoop). #}}
+            {{ collection :from="handle" limit="3" query_scope="directory_filters" :preset="block:filter" as="items" }}
+                {{ partial:cards/grid }}
+            {{ /collection }}
         {{ else }}
             {{ collection :from="handle" limit="3" as="items" }}
                 {{ partial:cards/grid }}

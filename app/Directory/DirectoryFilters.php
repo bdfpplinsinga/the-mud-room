@@ -71,6 +71,31 @@ class DirectoryFilters
         return new self(request()->query());
     }
 
+    /** Vaste filters uit een blokinstelling, bijvoorbeeld "type=open-atelier,verkoop". */
+    public static function fromQueryString(string $query): self
+    {
+        parse_str(ltrim(trim($query), '?'), $input);
+
+        return new self($input);
+    }
+
+    /** Meerdere waarden, komma-gescheiden ("open-atelier,verkoop"): een entry past als één ervan klopt. */
+    public function values(string $param): array
+    {
+        $value = $this->value($param);
+
+        if ($value === null) {
+            return [];
+        }
+
+        return collect(explode(',', $value))
+            ->map(fn ($v) => trim($v))
+            ->filter()
+            ->map(fn ($v) => self::ALIASES[$v] ?? $v)
+            ->values()
+            ->all();
+    }
+
     /** Opgeschoonde waarde van een parameter, of null. */
     public function value(string $param): ?string
     {
@@ -165,11 +190,13 @@ class DirectoryFilters
                         continue;
                     }
 
+                    $values = $this->values($param);
+
                     $matches = match ($kind) {
-                        'multi' => in_array($value, (array) $entry->value($field)),
-                        'select' => $entry->value($field) === $value,
+                        'multi' => (bool) array_intersect($values, (array) $entry->value($field)),
+                        'select' => in_array($entry->value($field), $values, true),
                         'toggle' => (bool) $entry->value($field),
-                        'studio_select' => ($studio = $this->studioOf($entry)) && $studio->value($field) === $value,
+                        'studio_select' => ($studio = $this->studioOf($entry)) && in_array($studio->value($field), $values, true),
                         'date' => $this->matchesDate($entry, $value, $handle, $today),
                         default => true,
                     };

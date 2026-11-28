@@ -12,3 +12,9 @@ fields:
       mode: select
       validate:
         - required
+  -
+    handle: filter
+    field:
+      type: text
+      display: Filter
+      instructions: 'Optioneel. Alleen entries die hierop passen, zoals in de URL van het overzicht. Bijvoorbeeld type=open-atelier,verkoop (komma = of).'
