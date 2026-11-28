@@ -1,10 +1,44 @@
 tree:
   -
-    id: footer-aanmelden
-    entry: aanmelden
+    id: footer-ontdekken
+    title: Ontdekken
+    children:
+      -
+        id: footer-studios
+        entry: studios
+      -
+        id: footer-workshops
+        entry: workshops
+      -
+        id: footer-agenda
+        entry: agenda
+      -
+        id: footer-verhalen
+        entry: nieuws
   -
-    id: footer-over
-    entry: over
+    id: footer-voor-studios
+    title: "Voor studio's"
+    children:
+      -
+        id: footer-aanmelden
+        entry: aanmelden
+        title: 'Studio aanmelden'
+      -
+        id: footer-claimen
+        title: 'Profiel claimen'
+        url: '/aanmelden#aanmelden'
+      -
+        id: footer-event
+        title: 'Workshop of event aanmelden'
+        url: '/aanmelden#aanmelden'
   -
-    id: footer-contact
-    entry: contact
+    id: footer-the-mud-room
+    title: 'The Mud Room'
+    children:
+      -
+        id: footer-over
+        entry: over
+        title: 'Over ons'
+      -
+        id: footer-contact
+        entry: contact

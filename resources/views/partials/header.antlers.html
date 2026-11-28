@@ -1,9 +1,10 @@
 <header x-data="{ open: false }" class="relative z-40 border-b border-ink/10 bg-surface">
-    <x-container class="flex items-center justify-between gap-8 py-5">
+    <x-container class="flex items-center gap-8 py-5">
         {{ partial:logo }}
 
-        <div class="hidden items-center gap-8 lg:flex">
-            <nav aria-label="Hoofdmenu">
+        {{# Menu met margin-left auto: logo links, menu rechts naast het zoekicoon en de headerknop. #}}
+        <div class="ml-auto hidden items-center gap-6 lg:flex">
+            <nav aria-label="Hoofdmenu" class="ml-auto">
                 <ul class="flex gap-x-8">
                     {{ nav:main max_depth="1" as="links" }}{{ links }}
                         <li><a href="{{ url }}" class="text-sm font-semibold {{ is_current || is_parent ? 'text-accent' : 'text-ink hover:text-accent' }}" {{ if is_current }}aria-current="page"{{ /if }}>{{ title }}</a></li>
@@ -11,22 +12,28 @@
                 </ul>
             </nav>
 
-            <form action="/zoeken" method="get" role="search" class="relative">
-                <label for="header-search" class="sr-only">Zoeken</label>
-                <input id="header-search" type="search" name="q" placeholder="Zoeken" class="w-40 rounded-full border border-ink/20 bg-surface py-1.5 pr-3 pl-9 text-sm placeholder:text-ink-muted focus:border-primary focus:outline-2 focus:outline-primary/25">
-                <x-icon name="magnifying-glass" size="sm" class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-muted" />
-            </form>
+            <div x-data="{ search: false }" class="relative flex items-center">
+                <button type="button" x-show="!search" x-on:click="search = true; $nextTick(() => $refs.q.focus())" class="-m-2 rounded-full p-2 text-ink hover:text-accent focus-visible:outline-2 focus-visible:outline-primary">
+                    <span class="sr-only">Zoeken</span>
+                    <x-icon name="magnifying-glass" size="md" />
+                </button>
+                <form x-show="search" x-cloak x-on:keydown.escape="search = false" x-on:focusout="if (!$el.contains($event.relatedTarget)) search = false" action="/zoeken" method="get" role="search" class="relative">
+                    <label for="header-search" class="sr-only">Zoeken</label>
+                    <input x-ref="q" id="header-search" type="search" name="q" placeholder="Zoeken" class="w-48 rounded-full border border-ink/20 bg-surface py-1.5 pr-3 pl-9 text-sm placeholder:text-ink-muted focus:border-primary focus:outline-2 focus:outline-primary/25">
+                    <x-icon name="magnifying-glass" size="sm" class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-muted" />
+                </form>
+            </div>
 
             {{ if general:buttons }}
                 <div class="flex items-center gap-3">
                     {{ general:buttons }}
-                        <x-button :href="link" :variant="variant" size="sm">{{ label }}</x-button>
+                        <x-button :href="link" :variant="variant" size="sm" :class="variant == 'secondary' ? 'ring-1 ring-inset ring-ink/15' : ''">{{ label }}</x-button>
                     {{ /general:buttons }}
                 </div>
             {{ /if }}
         </div>
 
-        <button type="button" x-on:click="open = !open" x-bind:aria-expanded="open" aria-controls="mobile-menu" class="-m-2 p-2 lg:hidden">
+        <button type="button" x-on:click="open = !open" x-bind:aria-expanded="open" aria-controls="mobile-menu" class="-m-2 ml-auto p-2 lg:hidden">
             <span class="sr-only">Menu</span>
             <span x-show="!open"><x-icon name="bars-3" size="lg" /></span>
             <span x-show="open" x-cloak><x-icon name="x-mark" size="lg" /></span>
@@ -48,7 +55,7 @@
             {{ if general:buttons }}
                 <div class="flex flex-wrap gap-3 px-3">
                     {{ general:buttons }}
-                        <x-button :href="link" :variant="variant" size="sm">{{ label }}</x-button>
+                        <x-button :href="link" :variant="variant" size="sm" :class="variant == 'secondary' ? 'ring-1 ring-inset ring-ink/15' : ''">{{ label }}</x-button>
                     {{ /general:buttons }}
                 </div>
             {{ /if }}

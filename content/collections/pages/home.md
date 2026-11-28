@@ -36,6 +36,7 @@ page_builder:
     enabled: true
     background: none
     heading: 'Waar heb je zin in?'
+    variant: tegels
     cards:
       -
         id: home-2-cards-cards-1
@@ -68,7 +69,6 @@ page_builder:
     background: muted
     heading: Binnenkort
     collection: agenda
-    limit: 3
     buttons:
       -
         id: home-3-latest_entries-buttons-1
@@ -82,7 +82,6 @@ page_builder:
     background: none
     heading: 'Workshops om te boeken'
     collection: workshops
-    limit: 3
     buttons:
       -
         id: home-4-latest_entries-buttons-1
@@ -103,7 +102,6 @@ page_builder:
             type: text
             text: 'Loop binnen, kijk mee en neem iets moois mee naar huis.'
     collection: studios
-    limit: 3
     buttons:
       -
         id: home-5-latest_entries-buttons-1
@@ -117,7 +115,6 @@ page_builder:
     background: none
     heading: 'Nieuw op The Mud Room'
     collection: studios
-    limit: 3
     buttons:
       -
         id: home-6-latest_entries-buttons-1
@@ -155,7 +152,6 @@ page_builder:
     background: none
     heading: 'Verhalen uit de klei'
     collection: news
-    limit: 3
     buttons:
       -
         id: home-8-latest_entries-buttons-1

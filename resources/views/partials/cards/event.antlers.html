@@ -1,0 +1,3 @@
+{{# Kaart voor een event in de agenda. "Gratis" in secondary rechtsboven, soort linksonder, datum en plaats als meta. #}}
+{{ when = start ? (start | iso_format('ddd D MMM')) : '' }}
+<x-collection-card :url="url" :title="title" :image="image" :free="gratis" :price="prijs" :label="soort:label" :meta="[when, plaats] | filter_empty | join(' · ')" class="h-full" />

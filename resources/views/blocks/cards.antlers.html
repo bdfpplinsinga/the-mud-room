@@ -2,6 +2,25 @@
     <x-container>
         <x-content :block="block" />
 
+        {{ if block:variant == 'tegels' }}
+            {{# Tegels: 4:3-foto vult de tegel, titel als klein rond label linksonder op de foto. #}}
+            <ul class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                {{ block:cards }}
+                    <li class="group relative aspect-4/3 overflow-hidden rounded-2xl bg-surface-muted">
+                        {{ if image }}
+                            <x-picture :image="image" cover sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt="" class="size-full transition-transform duration-300 group-hover:scale-105" />
+                        {{ /if }}
+                        <h3 class="absolute bottom-4 left-4 rounded-full bg-surface px-4 py-1.5 text-[0.9rem] font-medium text-ink shadow-sm">
+                            {{ if link }}
+                                <a href="{{ link }}" class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4 focus-visible:outline-none after:focus-visible:rounded-2xl after:focus-visible:outline-2 after:focus-visible:-outline-offset-4 after:focus-visible:outline-primary">{{ title }}</a>
+                            {{ else }}
+                                {{ title }}
+                            {{ /if }}
+                        </h3>
+                    </li>
+                {{ /block:cards }}
+            </ul>
+        {{ else }}
         <ul class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {{ block:cards }}
                 <li class="group relative flex flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-ink/10">
@@ -26,5 +45,6 @@
                 </li>
             {{ /block:cards }}
         </ul>
+        {{ /if }}
     </x-container>
 </x-section>

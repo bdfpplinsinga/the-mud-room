@@ -3,6 +3,16 @@ fields:
   -
     import: content
   -
+    handle: variant
+    field:
+      type: button_group
+      display: Weergave
+      instructions: 'Tegels: foto vult de tegel, titel als rond label linksonder op de foto.'
+      options:
+        standaard: Standaard
+        tegels: Tegels
+      default: standaard
+  -
     handle: cards
     field:
       type: grid

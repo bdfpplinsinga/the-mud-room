@@ -7,7 +7,6 @@ page_builder:
     id: contact-form
     type: form
     enabled: true
-    eyebrow: Contact
     heading: 'Neem contact op'
     heading_level: h1
     text:

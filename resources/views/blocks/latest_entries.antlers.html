@@ -4,15 +4,18 @@
 
         {{# Zonder geldige collectie (bijvoorbeeld als de nieuwsmodule niet is geïnstalleerd) toont het blok alleen de content. #}}
         {{ if block:collection:handle }}
-        {{ collection :from="block:collection:handle" :limit="block:limit ?? 3" as="items" }}
-            {{ if items }}
-                <ul class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                    {{ items }}
-                        <li><x-entry-card :url="url" :title="title" :date="date" :image="image" :excerpt="excerpt" class="h-full" /></li>
-                    {{ /items }}
-                </ul>
-            {{ /if }}
-        {{ /collection }}
+        {{# Altijd 3 kaarten in 3 kolommen. Studio's, workshops en events krijgen hun eigen kaart (partials/cards). #}}
+        {{ handle = block:collection:handle }}
+        {{ if handle == 'agenda' }}
+            {{# Agenda: eerstvolgende events eerst, verlopen events niet tonen. #}}
+            {{ collection :from="handle" limit="3" sort="start:asc" start:is_future="true" as="items" }}
+                {{ partial:cards/grid }}
+            {{ /collection }}
+        {{ else }}
+            {{ collection :from="handle" limit="3" as="items" }}
+                {{ partial:cards/grid }}
+            {{ /collection }}
+        {{ /if }}
         {{ /if }}
     </x-container>
 </x-section>

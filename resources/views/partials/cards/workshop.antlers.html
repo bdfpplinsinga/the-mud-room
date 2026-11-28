@@ -1,0 +1,5 @@
+{{# Kaart voor een workshop. Prijs rechtsboven, niveau linksonder, plaats en eerste datum als meta. #}}
+{{ first_date = data | first }}
+{{ when = doorlopend ? 'Doorlopend' : (first_date:datum ? (first_date:datum | iso_format('ddd D MMM')) : '') }}
+{{ price_text = prijs ? ('€ ' + (prijs | format_number(prijs == (prijs | floor) ? 0 : 2, ',', '.')) + (prijs_eenheid:value ? ' ' + prijs_eenheid:label : '')) : '' }}
+<x-collection-card :url="url" :title="title" :image="image" :price="price_text" :label="niveau:label" :meta="[plaats, when] | filter_empty | join(' · ')" class="h-full" />

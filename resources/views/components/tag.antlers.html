@@ -1,0 +1,5 @@
+{{#
+    Label (tag) op kaarten en profielen: rond, gewicht 400, surface-muted met dunne ring.
+    Props: free (true: "gratis" in secondary), class
+#}}
+<span class="{{ [free ? 'bg-secondary text-secondary-contrast ring-ink/15' : 'bg-surface-muted text-ink ring-ink/10', 'inline-flex items-center rounded-full px-3 py-1 text-sm font-normal ring-1', class] | tw_merge }}" {{ attributes:except(['free', 'class']) }}>{{ slot }}</span>

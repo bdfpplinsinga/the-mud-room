@@ -10,13 +10,5 @@ fields:
       instructions: 'Bijvoorbeeld Nieuws.'
       max_items: 1
       mode: select
-      width: 50
       validate:
         - required
-  -
-    handle: limit
-    field:
-      type: integer
-      display: Aantal
-      default: 3
-      width: 50

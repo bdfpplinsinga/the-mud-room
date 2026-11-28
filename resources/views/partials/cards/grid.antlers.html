@@ -1,0 +1,17 @@
+{{ if items }}
+    <ul class="mt-12 grid gap-8 md:grid-cols-3">
+        {{ items }}
+            <li>
+                {{ if collection:handle == 'studios' }}
+                    {{ partial:cards/studio }}
+                {{ elseif collection:handle == 'workshops' }}
+                    {{ partial:cards/workshop }}
+                {{ elseif collection:handle == 'agenda' }}
+                    {{ partial:cards/event }}
+                {{ else }}
+                    <x-entry-card :url="url" :title="title" :date="date" :image="image" :excerpt="excerpt" class="h-full" />
+                {{ /if }}
+            </li>
+        {{ /items }}
+    </ul>
+{{ /if }}
