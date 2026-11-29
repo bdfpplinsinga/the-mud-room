@@ -4,7 +4,20 @@
     leest q en plaats uit de URL. Daaronder snelle zoekopdrachten als ronde links.
 #}}
 {{ uid = block:id ?? 'search' }}
-<x-section :background="block:background" :id="block:anchor" spacing="lg">
+{{ overlay_class = switch(
+    (block:overlay == "60") => "bg-primary/60",
+    (block:overlay == "70") => "bg-primary/70",
+    (block:overlay == "90") => "bg-primary/90",
+    ()                      => "bg-primary/80"
+) }}
+<x-section :background="block:background" :id="block:anchor" spacing="lg" class="isolate overflow-hidden">
+    {{ if block:background_image }}
+        {{# Decoratieve achtergrondfoto met een laag in de hero-kleur, zodat tekst en zoekbalk leesbaar blijven. #}}
+        <div class="absolute inset-0 -z-10" aria-hidden="true">
+            <x-picture :image="block:background_image" cover eager alt="" sizes="100vw" />
+            <div class="absolute inset-0 {{ overlay_class }}"></div>
+        </div>
+    {{ /if }}
     <x-container>
         <div class="mx-auto max-w-3xl text-center">
             {{ if block:heading }}

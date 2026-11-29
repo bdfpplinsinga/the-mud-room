@@ -30,3 +30,29 @@ fields:
             instructions: 'Bijvoorbeeld /workshops?niveau=beginner'
             validate:
               - required
+  -
+    handle: background_image
+    field:
+      type: assets
+      display: Achtergrondfoto
+      instructions: 'Brede sfeerfoto achter de tekst en zoekbalk (minimaal 2000px breed). Er komt automatisch een donkere laag overheen zodat alles leesbaar blijft.'
+      container: assets
+      folder: home
+      max_files: 1
+      mode: list
+      localizable: true
+      listable: false
+  -
+    handle: overlay
+    field:
+      type: button_group
+      display: 'Donkere laag over de foto'
+      instructions: 'Hoe sterker, hoe minder je van de foto ziet en hoe beter de tekst leesbaar is.'
+      options:
+        '60': Licht
+        '70': Middel
+        '80': Sterk
+        '90': 'Heel sterk'
+      default: '80'
+      if:
+        background_image: 'not empty'

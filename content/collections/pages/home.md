@@ -10,6 +10,8 @@ page_builder:
     background: primary
     heading: 'Waar wil jij met klei aan de slag?'
     heading_level: h1
+    background_image: home/home-hero-atelier.jpg
+    overlay: '80'
     text:
       -
         type: paragraph
