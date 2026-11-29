@@ -53,6 +53,66 @@ tabs:
                 alle_niveaus: 'Alle niveaus'
                 gevorderd: Gevorderd
               width: 50
+          -
+            handle: docent
+            field:
+              type: text
+              display: Docent
+              instructions: 'Naam van wie de les geeft.'
+              width: 50
+              listable: false
+          -
+            handle: groepsgrootte
+            field:
+              type: integer
+              display: 'Max. deelnemers'
+              instructions: 'Hoeveel mensen er maximaal meedoen.'
+              width: 50
+              listable: false
+  inhoud:
+    display: Inhoud
+    sections:
+      -
+        fields:
+          -
+            handle: intro
+            field:
+              type: textarea
+              display: Intro
+              instructions: 'Eén of twee zinnen bovenaan de pagina.'
+              listable: false
+          -
+            handle: beschrijving
+            field:
+              type: textarea
+              display: 'Wat ga je doen?'
+              listable: false
+          -
+            handle: wat_leer_je
+            field:
+              type: list
+              display: 'Wat leer je?'
+              instructions: 'Korte punten, één per regel.'
+              listable: false
+          -
+            handle: voor_wie
+            field:
+              type: textarea
+              display: 'Voor wie?'
+              listable: false
+          -
+            handle: inbegrepen
+            field:
+              type: list
+              display: 'Inbegrepen'
+              instructions: 'Bijvoorbeeld klei, glazuur, stoken, koffie en thee.'
+              listable: false
+          -
+            handle: meenemen
+            field:
+              type: text
+              display: 'Zelf meenemen'
+              listable: false
   datum_prijs:
     display: 'Datum & prijs'
     sections:
@@ -81,6 +141,28 @@ tabs:
                     time_enabled: false
                     time_seconds_enabled: false
           -
+            handle: tijden
+            field:
+              type: text
+              display: Tijden
+              instructions: 'Bijvoorbeeld 19.30 tot 22.00 uur.'
+              width: 50
+              listable: false
+          -
+            handle: duur
+            field:
+              type: text
+              display: Duur
+              instructions: 'Bijvoorbeeld 4 avonden van 2,5 uur.'
+              width: 50
+              listable: false
+          -
+            handle: vol
+            field:
+              type: toggle
+              display: Volgeboekt
+              listable: false
+          -
             handle: prijs
             field:
               type: float
@@ -97,6 +179,13 @@ tabs:
                 per_serie: 'per serie'
                 per_dag: 'per dag'
               width: 50
+          -
+            handle: prijs_toelichting
+            field:
+              type: text
+              display: 'Toelichting prijs'
+              instructions: 'Bijvoorbeeld inclusief materiaal en stoken.'
+              listable: false
   locatie_link:
     display: 'Locatie & link'
     sections:

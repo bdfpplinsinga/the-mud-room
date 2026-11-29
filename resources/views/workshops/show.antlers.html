@@ -1,68 +1,261 @@
+{{#
+    Detailpagina van een workshop of cursus. Zelfde opbouw als de agenda-detailpagina:
+    links de kop met een rustige regel (wanneer, duur, plaats), foto en de inhoud (wat ga je doen, wat leer je, voor wie, goed om te weten),
+    rechts een infokaart met alles wat je nodig hebt om te beslissen en in te schrijven, met daaronder de studio.
+#}}
 {{ if studio:demo }}
     {{ partial:demo_notice soort="workshop" }}
 {{ /if }}
+
+{{# Datums, prijs en locatie één keer uitrekenen. #}}
+{{ session_count = sessies | count }}
+{{ first_session = sessies | first }}
+{{ last_session = sessies | last }}
+{{ is_past = !doorlopend && session_count && (last_session:datum | is_past) }}
+{{ is_series = prijs_eenheid:value == 'per_serie' }}
+{{ first_short = first_session:datum | iso_format('dd D MMMM YYYY') | replace('.', '') }}
+{{ prijs_decimals = prijs == (prijs | floor) ? 0 : 2 }}
+{{ venue = studio:title }}
+{{ adres_regel = studio:adres }}
+{{ plaats_regel = [studio:postcode, studio:plaats ?? plaats] | filter_empty | join(' ') }}
+{{ plaats_kort = studio:plaats ?? plaats }}
+{{ route_query = [venue, adres_regel, plaats_kort] | filter_empty | join(' ') | urlencode }}
+{{ has_booking_link = link && !studio:demo }}
 
 <x-container class="pt-6">
     <x-breadcrumbs />
 </x-container>
 
 <article>
-    <x-section spacing="sm">
-        <x-container class="grid gap-12 lg:grid-cols-2">
-            <div>
-                <div class="flex flex-wrap gap-2">
-                    {{ if niveau }}
-                        <x-tag>{{ niveau:label }}</x-tag>
-                    {{ /if }}
-                    {{ if techniek }}
-                        <x-tag>{{ techniek:label ?? techniek }}</x-tag>
-                    {{ /if }}
-                </div>
-
-                <x-heading as="h1" size="3xl" class="mt-3">{{ title }}</x-heading>
-
-                {{ if studio }}
-                    <p class="mt-2 text-ink-muted">
-                        Bij <a href="{{ studio:url }}" class="text-accent underline underline-offset-4 hover:no-underline">{{ studio:title }}</a>
-                        {{ if studio:plaats }}, {{ studio:plaats }}{{ /if }}
-                    </p>
-                {{ elseif plaats }}
-                    <p class="mt-2 text-ink-muted">{{ plaats }}</p>
-                {{ /if }}
-
-                {{ if doorlopend }}
-                    <p class="mt-4 font-medium">Doorlopend</p>
-                {{ elseif sessies }}
-                    <ul class="mt-4 space-y-1 text-sm">
-                        {{ sessies }}
-                            <li>{{ datum | iso_format('dddd D MMMM YYYY') }}</li>
-                        {{ /sessies }}
-                    </ul>
-                {{ /if }}
-
-                {{ if prijs }}
-                    {{ prijs_decimals = prijs == (prijs | floor) ? 0 : 2 }}
-                    <p class="mt-6 text-2xl font-semibold">
-                        € {{ prijs | format_number(prijs_decimals, ',', '.') }}
-                        {{ if prijs_eenheid }}<span class="text-base font-normal text-ink-muted">{{ prijs_eenheid:label }}</span>{{ /if }}
-                    </p>
-                {{ /if }}
-
-                {{ if link }}
-                    <div class="mt-6">
-                        <a href="{{ link }}" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-contrast transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" target="_blank" rel="noopener noreferrer">
-                            Boeken via de studio
-                            <x-icon name="arrow-top-right-on-square" size="sm" />
-                        </a>
+    <x-section spacing="sm" class="pb-12 md:pb-20">
+        <x-container class="grid gap-10 lg:grid-cols-3 lg:gap-12">
+            <div class="space-y-10 lg:col-span-2">
+                <header>
+                    <div class="flex flex-wrap items-center gap-2">
+                        {{ if techniek }}
+                            <x-tag>{{ techniek:label ?? techniek }}</x-tag>
+                        {{ /if }}
+                        {{ if niveau }}
+                            <x-tag>{{ niveau:label }}</x-tag>
+                        {{ /if }}
+                        {{ if is_past }}
+                            <x-tag class="bg-ink text-surface">Afgelopen</x-tag>
+                        {{ elseif vol }}
+                            <x-tag class="bg-ink text-surface">Volgeboekt</x-tag>
+                        {{ /if }}
                     </div>
+
+                    <x-heading as="h1" size="3xl" class="mt-3">{{ title }}</x-heading>
+
+                    {{# Rustige regel met wanneer, duur en plaats. #}}
+                    <ul class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-ink-muted">
+                        {{ if doorlopend || session_count }}
+                            <li class="inline-flex items-center gap-2"><x-icon name="calendar-days" size="sm" />{{ if doorlopend }}Doorlopend{{ elseif session_count > 1 }}{{ session_count }} {{ is_series ? 'lessen' : 'data' }} vanaf {{ first_short }}{{ else }}{{ first_short }}{{ /if }}</li>
+                        {{ /if }}
+                        {{ if duur }}
+                            <li class="inline-flex items-center gap-2"><x-icon name="clock" size="sm" />{{ duur }}</li>
+                        {{ /if }}
+                        {{ if plaats_kort }}
+                            <li class="inline-flex items-center gap-2"><x-icon name="map-pin" size="sm" />{{ plaats_kort }}</li>
+                        {{ /if }}
+                    </ul>
+
+                    {{ if intro }}
+                        <p class="mt-6 max-w-prose text-lg">{{ intro }}</p>
+                    {{ /if }}
+                </header>
+
+                {{ if image }}
+                    <div class="aspect-video overflow-hidden rounded-2xl">
+                        <x-picture :image="image" cover eager sizes="(min-width: 1280px) 860px, 100vw" />
+                    </div>
+                {{ /if }}
+
+                {{ if is_past }}
+                    <p class="rounded-xl bg-surface-muted p-4 text-ink-muted ring-1 ring-ink/10">Deze workshop is al geweest. Bekijk de andere <a href="/workshops" class="text-accent underline underline-offset-4 hover:no-underline">workshops</a>{{ if studio }} of kijk bij <a href="{{ studio:url }}" class="text-accent underline underline-offset-4 hover:no-underline">{{ studio:title }}</a> wat er nog komt{{ /if }}.</p>
+                {{ /if }}
+
+                {{ if beschrijving }}
+                    <div>
+                        <h2 class="mb-3 text-xl font-semibold">Wat ga je doen?</h2>
+                        <p class="max-w-prose text-ink-muted">{{ beschrijving | nl2br }}</p>
+                    </div>
+                {{ /if }}
+
+                {{ if wat_leer_je }}
+                    <div>
+                        <h2 class="mb-3 text-xl font-semibold">Wat leer je?</h2>
+                        <ul class="max-w-prose space-y-2 text-ink-muted">
+                            {{ wat_leer_je }}
+                                <li class="flex gap-3"><x-icon name="check" class="mt-0.5 text-accent" />{{ value }}</li>
+                            {{ /wat_leer_je }}
+                        </ul>
+                    </div>
+                {{ /if }}
+
+                {{ if voor_wie }}
+                    <div>
+                        <h2 class="mb-3 text-xl font-semibold">Voor wie?</h2>
+                        <p class="max-w-prose text-ink-muted">{{ voor_wie | nl2br }}</p>
+                    </div>
+                {{ /if }}
+
+                {{ if inbegrepen || meenemen }}
+                    <div>
+                        <h2 class="mb-3 text-xl font-semibold">Goed om te weten</h2>
+                        <div class="grid max-w-prose gap-6 sm:grid-cols-2">
+                            {{ if inbegrepen }}
+                                <div>
+                                    <h3 class="font-medium">Inbegrepen</h3>
+                                    <ul class="mt-2 space-y-1 text-ink-muted">
+                                        {{ inbegrepen }}
+                                            <li class="flex gap-3"><x-icon name="check" size="sm" class="mt-1 text-accent" />{{ value }}</li>
+                                        {{ /inbegrepen }}
+                                    </ul>
+                                </div>
+                            {{ /if }}
+                            {{ if meenemen }}
+                                <div>
+                                    <h3 class="font-medium">Zelf meenemen</h3>
+                                    <p class="mt-2 text-ink-muted">{{ meenemen }}</p>
+                                </div>
+                            {{ /if }}
+                        </div>
+                    </div>
+                {{ /if }}
+
+                {{# Meer workshops van dezelfde studio, zonder deze. #}}
+                {{ if studio }}
+                    {{ current_id = id }}
+                    {{ studio_id = studio:id }}
+                    {{ studio_title = studio:title }}
+                    {{ collection:workshops :studio:is="studio_id" id:not="{{ current_id }}" limit="4" as="ws" }}
+                        {{ if ws }}
+                            <div>
+                                <h2 class="mb-6 text-xl font-semibold">Meer van {{ studio_title }}</h2>
+                                <ul class="grid gap-6 sm:grid-cols-2">
+                                    {{ ws }}
+                                        <li>{{ partial:cards/workshop }}</li>
+                                    {{ /ws }}
+                                </ul>
+                            </div>
+                        {{ /if }}
+                    {{ /collection:workshops }}
                 {{ /if }}
             </div>
 
-            {{ if image }}
-                <div class="aspect-4/3 overflow-hidden rounded-2xl">
-                    <x-picture :image="image" cover eager sizes="(min-width: 1024px) 50vw, 100vw" />
+            <aside class="space-y-6 self-start lg:sticky lg:top-8">
+                {{# Infokaart #}}
+                <div class="rounded-2xl bg-surface-muted p-6 ring-1 ring-ink/10">
+                    {{ if prijs }}
+                        <p class="text-2xl font-semibold">
+                            € {{ prijs | format_number(prijs_decimals, ',', '.') }}
+                            {{ if prijs_eenheid }}<span class="text-base font-normal text-ink-muted">{{ prijs_eenheid:label }}</span>{{ /if }}
+                        </p>
+                        {{ if prijs_toelichting }}
+                            <p class="mt-1 text-sm text-ink-muted">{{ prijs_toelichting }}</p>
+                        {{ /if }}
+                    {{ else }}
+                        <h2 class="font-semibold">Praktisch</h2>
+                    {{ /if }}
+
+                    <dl class="mt-5 space-y-5 border-t border-ink/10 pt-5">
+                        {{ if doorlopend || session_count }}
+                            <div>
+                                <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="calendar-days" />{{ doorlopend ? 'Wanneer' : (is_series ? 'Lesdata' : (session_count > 1 ? 'Kies een datum' : 'Wanneer')) }}</dt>
+                                <dd class="pl-8">
+                                    {{ if doorlopend }}
+                                        Doorlopend, in overleg met de studio
+                                    {{ else }}
+                                        <ul>
+                                            {{ sessies }}
+                                                <li class="first-letter:uppercase{{ if datum | is_past }} text-ink-muted line-through{{ /if }}"><time datetime="{{ datum | format('Y-m-d') }}">{{ datum | iso_format('dddd D MMMM YYYY') }}</time></li>
+                                            {{ /sessies }}
+                                        </ul>
+                                    {{ /if }}
+                                    {{ if tijden }}<p class="mt-1 text-sm text-ink-muted">{{ tijden }}</p>{{ /if }}
+                                </dd>
+                            </div>
+                        {{ /if }}
+                        {{ if duur }}
+                            <div>
+                                <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="clock" />Duur</dt>
+                                <dd class="pl-8">{{ duur }}</dd>
+                            </div>
+                        {{ /if }}
+                        {{ if venue || adres_regel || plaats_kort }}
+                            <div>
+                                <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="map-pin" />Waar</dt>
+                                <dd class="pl-8">
+                                    <address class="not-italic">
+                                        {{ if venue }}{{ venue }}<br>{{ /if }}
+                                        {{ if adres_regel }}{{ adres_regel }}<br>{{ /if }}
+                                        {{ plaats_regel }}
+                                    </address>
+                                    {{ if adres_regel && !studio:demo }}
+                                        <a href="https://www.google.com/maps/search/?api=1&query={{ route_query }}" class="mt-1 inline-block text-sm text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">Route plannen</a>
+                                    {{ /if }}
+                                </dd>
+                            </div>
+                        {{ /if }}
+                        {{ if niveau || groepsgrootte }}
+                            <div>
+                                <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="user-group" />Niveau en groep</dt>
+                                <dd class="pl-8">
+                                    {{ niveau:label }}{{ if niveau && groepsgrootte }}, {{ /if }}{{ if groepsgrootte }}max. {{ groepsgrootte }} deelnemers{{ /if }}
+                                </dd>
+                            </div>
+                        {{ /if }}
+                        {{ if docent }}
+                            <div>
+                                <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="user" />Docent</dt>
+                                <dd class="pl-8">{{ docent }}</dd>
+                            </div>
+                        {{ /if }}
+                    </dl>
+
+                    {{ if !is_past }}
+                        <div class="mt-6 space-y-3 border-t border-ink/10 pt-6">
+                            {{ if vol }}
+                                <p class="text-sm text-ink-muted">Deze workshop zit vol. Vraag bij de studio naar een wachtlijst of een volgende datum.</p>
+                            {{ /if }}
+                            {{ if has_booking_link }}
+                                <x-button :href="link" :variant="vol ? 'ghost' : 'primary'" class="w-full" target="_blank" rel="noopener noreferrer">
+                                    {{ vol ? 'Naar de site van de studio' : 'Inschrijven bij de studio' }}
+                                    <x-icon name="arrow-top-right-on-square" size="sm" />
+                                </x-button>
+                                <p class="text-center text-sm text-ink-muted">Je schrijft je in via de site van de studio.</p>
+                            {{ elseif studio }}
+                                <x-button :href="studio:url" :variant="vol ? 'ghost' : 'primary'" class="w-full">
+                                    {{ studio:demo ? 'Inschrijven bij de studio' : 'Contact met de studio' }}
+                                    <x-icon name="arrow-right" size="sm" />
+                                </x-button>
+                            {{ /if }}
+                        </div>
+                    {{ /if }}
                 </div>
-            {{ /if }}
+
+                {{# Studio #}}
+                {{ if studio }}
+                    <div class="group relative flex items-center gap-4 rounded-2xl bg-surface p-4 ring-1 ring-ink/10 transition-shadow hover:shadow-lg hover:shadow-ink/10 has-focus-visible:ring-2 has-focus-visible:ring-primary">
+                        <div class="size-16 shrink-0 overflow-hidden rounded-xl bg-surface-muted">
+                            {{ if studio:image }}
+                                <x-picture :image="studio:image" cover sizes="64px" alt="" class="size-full" />
+                            {{ else }}
+                                <x-placeholder />
+                            {{ /if }}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-sm text-ink-muted">Gegeven bij</p>
+                            <a href="{{ studio:url }}" class="font-semibold group-hover:underline group-hover:underline-offset-4 focus-visible:outline-none after:absolute after:inset-0">{{ studio:title }}</a>
+                            {{ if studio:plaats }}
+                                <p class="text-sm text-ink-muted">{{ studio:plaats }}</p>
+                            {{ /if }}
+                        </div>
+                        <x-icon name="arrow-right" size="sm" class="ml-auto text-ink-muted transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                {{ /if }}
+            </aside>
         </x-container>
     </x-section>
 </article>
