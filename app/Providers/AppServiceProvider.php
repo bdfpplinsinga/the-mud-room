@@ -42,7 +42,7 @@ class AppServiceProvider extends ServiceProvider
             }
         });
 
-        // Makers bewerken hun eigen studio, maar niet de beheervelden (claim, maker-account, URL).
+        // Makers bewerken hun eigen studio, maar niet de beheervelden (claim, maker-account, URL, voorbeeldpagina).
         Event::listen(EntryBlueprintFound::class, function (EntryBlueprintFound $event) {
             $user = User::current();
 
@@ -50,7 +50,7 @@ class AppServiceProvider extends ServiceProvider
                 return;
             }
 
-            foreach (['claim', 'author', 'geclaimd_op', 'slug'] as $handle) {
+            foreach (['claim', 'author', 'geclaimd_op', 'slug', 'demo'] as $handle) {
                 if ($event->blueprint->hasField($handle)) {
                     $event->blueprint->ensureFieldHasConfig($handle, ['visibility' => 'read_only']);
                 }

@@ -60,6 +60,12 @@ page_builder:
         id: aanmelden-3-steps-3
         title: 'Beheer je profiel'
         description: "Na goedkeuring krijg je een eigen inlog. Je profiel krijgt het label Geverifieerd en komt hoger in de lijst."
+    buttons:
+      -
+        id: aanmelden-3-steps-buttons-1
+        label: 'Bekijk een voorbeeldprofiel'
+        link: /studios/voorbeeldstudio
+        variant: ghost
   -
     id: aanmelden-4-features
     type: features
@@ -71,7 +77,7 @@ page_builder:
         id: aanmelden-4-features-items-1
         icon: gift
         title: 'Gratis profiel'
-        description: 'Een eigen pagina met je werk, aanbod en openingstijden.'
+        description: 'Een eigen pagina met je werk, aanbod en openingstijden. Bekijk het voorbeeldprofiel om te zien hoe dat eruitziet.'
       -
         id: aanmelden-4-features-items-2
         icon: map-pin

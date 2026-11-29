@@ -1,0 +1,22 @@
+{{#
+    Melding bovenaan de voorbeeldstudio en de workshops en events die eraan gekoppeld zijn.
+    Props: soort ("studio", "workshop" of "event")
+#}}
+<x-container class="pt-6">
+    <div class="flex flex-col gap-4 rounded-2xl bg-secondary/25 p-5 ring-1 ring-secondary sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex gap-3">
+            <x-icon name="light-bulb" class="mt-0.5 shrink-0" />
+            <div>
+                <p class="font-semibold">Dit is een voorbeeldpagina</p>
+                <p class="mt-1 text-sm">
+                    {{ if soort == 'studio' }}
+                        Een verzonnen studio, om te laten zien hoe een volledig ingevuld profiel eruitziet. Alle velden zijn gevuld, de foto's zijn illustraties.
+                    {{ else }}
+                        Een verzonnen {{ soort }} van onze voorbeeldstudio. Zo komt je aanbod op je profiel en in de {{ soort == 'event' ? 'agenda' : 'workshoplijst' }}.
+                    {{ /if }}
+                </p>
+            </div>
+        </div>
+        <a href="/aanmelden#claimen" class="inline-block shrink-0 self-start rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-contrast hover:bg-primary/90 sm:self-center">Claim je eigen studio</a>
+    </div>
+</x-container>

@@ -22,6 +22,7 @@ class ClaimController extends Controller
             ->first();
 
         abort_unless($studio, 404);
+        abort_if($studio->get('demo'), 404);
 
         return (new View)
             ->template('studios/claimen')

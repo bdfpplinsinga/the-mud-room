@@ -175,6 +175,11 @@ class DirectoryFilters
             ->where('published', true)
             ->get()
             ->filter(function (Entry $entry) use ($handle, $today, &$studios) {
+                // De voorbeeldstudio (en wat eraan gekoppeld is) staat nooit in lijsten of blokken.
+                if (self::isDemo($entry)) {
+                    return false;
+                }
+
                 // Verlopen events nooit tonen.
                 if ($handle === 'agenda' && ! $this->eventIsCurrent($entry, $today)) {
                     return false;
@@ -214,6 +219,21 @@ class DirectoryFilters
             ->map->id()
             ->values()
             ->all();
+    }
+
+    /**
+     * Hoort deze entry bij de voorbeeldstudio? Geldt voor de studio zelf (veld `demo`) en voor
+     * workshops en events die eraan gekoppeld zijn. Ook gebruikt door de zoekindex en het claimen.
+     */
+    public static function isDemo(Entry $entry): bool
+    {
+        if ($entry->value('demo')) {
+            return true;
+        }
+
+        $studio = (new self)->studioOf($entry);
+
+        return (bool) $studio?->value('demo');
     }
 
     /** Of er een filter of zoekopdracht actief is. */

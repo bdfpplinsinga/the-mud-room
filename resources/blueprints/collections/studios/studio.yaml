@@ -60,7 +60,7 @@ tabs:
                 glazuurruimte: Glazuurruimte
                 werkplek_huren: 'Werkplek huren'
   locatie:
-    display: Locatie
+    display: 'Locatie en openingstijden'
     sections:
       -
         fields:
@@ -103,6 +103,35 @@ tabs:
                 zeeland: Zeeland
                 zuid_holland: 'Zuid-Holland'
               width: 50
+          -
+            handle: openingstijden
+            field:
+              type: grid
+              display: Openingstijden
+              instructions: 'Eén regel per dag of groep dagen. Laat leeg als je alleen op afspraak open bent.'
+              add_row: 'Regel toevoegen'
+              mode: table
+              listable: false
+              fields:
+                -
+                  handle: dagen
+                  field:
+                    type: text
+                    display: Dag(en)
+                    instructions: 'Bijvoorbeeld Woensdag t/m vrijdag.'
+                -
+                  handle: tijden
+                  field:
+                    type: text
+                    display: Tijden
+                    instructions: 'Bijvoorbeeld 10.00 tot 17.00 uur, of Gesloten.'
+          -
+            handle: openingstijden_toelichting
+            field:
+              type: text
+              display: 'Toelichting openingstijden'
+              instructions: 'Bijvoorbeeld: Ook op afspraak. Kom je van ver? Bel even van tevoren.'
+              listable: false
   links:
     display: Links
     sections:
@@ -156,3 +185,10 @@ tabs:
             field:
               type: date
               display: 'Geclaimd op'
+          -
+            handle: demo
+            field:
+              type: toggle
+              display: Voorbeeldpagina
+              instructions: 'Verzonnen voorbeeldstudio. Staat niet in lijsten, filters, zoekresultaten en de sitemap, en is alleen bereikbaar via de eigen URL. Gekoppelde workshops en events doen ook niet mee.'
+              listable: false
