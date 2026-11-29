@@ -7,7 +7,7 @@ fields:
     field:
       type: text
       display: 'Aanmeld-URL nieuwsbriefdienst'
-      instructions: 'Het adres waar de nieuwsbriefdienst (bijvoorbeeld Mailchimp of Laposta) aanmeldingen ontvangt. Leeg: het formulier wordt niet getoond.'
+      instructions: 'Het adres waar de nieuwsbriefdienst (bijvoorbeeld Mailchimp of Laposta) aanmeldingen ontvangt. Leeg: aanmeldingen worden opgeslagen als inzending van het formulier Nieuwsbrief in het control panel.'
       input_type: url
       width: 66
   -

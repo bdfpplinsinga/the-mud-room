@@ -1,0 +1,44 @@
+{{#
+    E-mailveld met knop voor het nieuwsbriefblok. Parameters: block, class.
+    Met block:form_action: gewoon formulier naar de nieuwsbriefdienst.
+    Zonder: Statamic-formulier `nieuwsbrief` (inzendingen in het control panel).
+#}}
+{{ field_id = 'newsletter-' + (block:id ?? 'email') }}
+<div id="nieuwsbrief-aanmelden" class="w-full max-w-lg scroll-mt-24 {{ class }}">
+    {{ if block:form_action }}
+        <form action="{{ block:form_action }}" method="post">
+            <label for="{{ field_id }}" class="sr-only">E-mailadres</label>
+            <div class="flex items-center gap-2 rounded-full bg-surface p-1.5 text-ink ring-1 ring-ink/15 focus-within:ring-2 focus-within:ring-primary">
+                <input id="{{ field_id }}" type="email" name="{{ block:email_field ?? 'email' }}" required autocomplete="email" placeholder="Je e-mailadres"
+                    class="min-w-0 grow bg-transparent px-4 py-2 text-ink placeholder:text-ink-muted focus:outline-none" />
+                <x-button type="submit" variant="primary" class="shrink-0">Aanmelden</x-button>
+            </div>
+        </form>
+    {{ else }}
+        {{# nocache houdt fouten en de bedankmelding werkend als static caching aan staat. #}}
+        {{ nocache }}
+            {{ form:create in="nieuwsbrief" redirect="{current_url}#nieuwsbrief-aanmelden" error_redirect="{current_url}#nieuwsbrief-aanmelden" }}
+                {{ if success }}
+                    <p role="status" class="rounded-2xl bg-success/10 p-4 font-semibold text-success">
+                        Je bent aangemeld. Tot in je mailbox!
+                    </p>
+                {{ else }}
+                    <input type="hidden" name="pagina" value="{{ current_uri }}">
+                    <div class="hidden" aria-hidden="true">
+                        <input type="text" name="{{ honeypot ?? 'website_url' }}" tabindex="-1" autocomplete="off">
+                    </div>
+                    <label for="nieuwsbrief-email" class="sr-only">E-mailadres</label>
+                    <div class="flex items-center gap-2 rounded-full bg-surface p-1.5 text-ink ring-1 ring-ink/15 focus-within:ring-2 focus-within:ring-primary">
+                        <input id="nieuwsbrief-email" type="email" name="email" value="{{ old:email }}" required autocomplete="email" placeholder="Je e-mailadres"
+                            {{ if errors }}aria-invalid="true" aria-describedby="nieuwsbrief-email-error"{{ /if }}
+                            class="min-w-0 grow bg-transparent px-4 py-2 text-ink placeholder:text-ink-muted focus:outline-none" />
+                        <x-button type="submit" variant="primary" class="shrink-0">Aanmelden</x-button>
+                    </div>
+                    {{ if errors }}
+                        <p id="nieuwsbrief-email-error" class="mt-2 px-4 text-sm text-danger">{{ errors }}{{ value }} {{ /errors }}</p>
+                    {{ /if }}
+                {{ /if }}
+            {{ /form:create }}
+        {{ /nocache }}
+    {{ /if }}
+</div>

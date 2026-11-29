@@ -1,0 +1,22 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: email
+            field:
+              type: text
+              input_type: email
+              display: E-mailadres
+              autocomplete: email
+              validate:
+                - required
+                - email
+          -
+            handle: pagina
+            field:
+              type: text
+              display: 'Aangemeld op pagina'
+              visibility: read_only
