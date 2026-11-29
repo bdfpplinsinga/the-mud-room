@@ -33,7 +33,9 @@ class ClaimFlowTest extends TestCase
     public function test_aanmeldpaginas_tonen_hun_formulier(): void
     {
         $this->get('/aanmelden')->assertOk()->assertSee('Markt of event aanmelden');
-        $this->get('/aanmelden/studio')->assertOk()->assertSee('name="studio_naam"', false);
+        // Zonder Statamic's helpers.js blijven alle velden (x-if met show_field) onzichtbaar.
+        $this->get('/aanmelden/studio')->assertOk()->assertSee('name="studio_naam"', false)
+            ->assertSee('/vendor/statamic/frontend/js/helpers.js', false);
         $this->get('/aanmelden/event')->assertOk()->assertSee('name="startdatum"', false)->assertDontSee('name="afhandeling"', false);
     }
 

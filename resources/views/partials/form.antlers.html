@@ -5,6 +5,16 @@
     Velden met `intern: true` in de blueprint zijn alleen voor het control panel en worden niet getoond.
     Secties met een titel in de blueprint worden als fieldset met legend getoond.
 #}}
+{{#
+    Statamic's helpers.js levert window.Statamic.$conditions, dat show_field (js="alpine") aanroept.
+    Zonder dit script faalt elke x-if en worden er géén velden getoond. Klassiek script in de head,
+    zodat het vóór Alpine (een uitgesteld module-script) klaar is.
+#}}
+{{ once }}
+    {{ push:head }}
+        <script src="/vendor/statamic/frontend/js/helpers.js"></script>
+    {{ /push:head }}
+{{ /once }}
 {{# nocache houdt fouten en de bedankmelding werkend als static caching aan staat. #}}
 {{ nocache }}
     {{# js="alpine": velden met voorwaarden (if) tonen en verbergen zonder herladen. #}}
