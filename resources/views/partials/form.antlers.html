@@ -41,11 +41,11 @@
                         {{ if display }}
                             <legend class="mb-4 font-heading text-lg font-semibold">{{ display }}</legend>
                         {{ /if }}
-                        <div class="grid gap-6 sm:grid-cols-2">
+                        {{# Alle velden onder elkaar: toelichtingen van verschillende lengte maakten twee kolommen scheef. #}}
+                        <div class="space-y-6">
                             {{ fields }}
                                 {{ unless intern }}
-                                    {{ span = width && width <= 50 ? 'sm:col-span-1' : 'sm:col-span-2' }}
-                                    <template x-if="{{ show_field }}"><div class="{{ span }}">
+                                    <template x-if="{{ show_field }}"><div>
                                         {{# Een toggle heeft zijn eigen inline label. #}}
                                         {{ if type == 'toggle' }}
                                         {{ elseif type == 'checkboxes' || type == 'radio' || type == 'multi_choice' }}
