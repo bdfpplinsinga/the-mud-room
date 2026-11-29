@@ -1,5 +1,6 @@
 ---
 id: demo-workshop-draaien
+blueprint: workshop
 title: 'Draaien voor beginners (voorbeeld)'
 slug: voorbeeldstudio-draaien-voor-beginners
 image: studios/demo/demo-workshop.jpg
@@ -29,19 +30,19 @@ doorlopend: false
 sessies:
   -
     id: demo-sessie-1
-    datum: '2027-03-03'
+    datum: '2027-03-03 00:00'
   -
     id: demo-sessie-2
-    datum: '2027-03-10'
+    datum: '2027-03-10 00:00'
   -
     id: demo-sessie-3
-    datum: '2027-03-17'
+    datum: '2027-03-17 00:00'
   -
     id: demo-sessie-4
-    datum: '2027-03-24'
+    datum: '2027-03-24 00:00'
 tijden: 'Woensdagavond, 19.30 tot 22.00 uur'
 duur: '4 avonden van 2,5 uur'
-prijs: 245
+prijs: 245.0
 prijs_eenheid: per_serie
 prijs_toelichting: 'Inclusief klei, glazuur en stoken'
 plaats: Utrecht
@@ -49,4 +50,7 @@ link: 'https://example.com'
 seo:
   robots_indexing: noindex
   sitemap: false
+vol: false
+updated_by: 6c041194-d2f9-4b24-b10b-c26f8b2134df
+updated_at: 1795947152
 ---
