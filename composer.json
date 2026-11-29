@@ -16,7 +16,9 @@
         "laravel/tinker": "^3.0",
         "marcorieser/tailwind-merge-statamic": "^2.0",
         "statamic/cms": "^6.0",
-        "statamic/seo-pro": "^7.15"
+        "statamic/seo-pro": "^7.15",
+        "symfony/http-client": "^8.2",
+        "symfony/mailgun-mailer": "^8.1"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

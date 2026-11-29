@@ -28,6 +28,13 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'mailgun' => [
+        'domain' => env('MAILGUN_DOMAIN'),
+        'secret' => env('MAILGUN_SECRET'),
+        'endpoint' => env('MAILGUN_ENDPOINT', 'api.mailgun.net'),
+        'scheme' => 'https',
+    ],
+
     // Lijst met e-mailadressen van studiowebsites (buiten git, AVG). Gebruikt bij het controleren van claims.
     'mudroom' => [
         'studio_emails_csv' => env('STUDIO_EMAILS_CSV'),
