@@ -42,26 +42,32 @@ page_builder:
     cards:
       -
         id: home-2-cards-cards-1
+        image: home/tegel-lessen-en-workshops.jpg
         title: 'Lessen en workshops'
         link: /workshops
       -
         id: home-2-cards-cards-2
+        image: home/tegel-open-ateliers.jpg
         title: 'Open ateliers'
         link: '/studios?type=open-atelier'
       -
         id: home-2-cards-cards-3
+        image: home/tegel-ateliers-van-makers.jpg
         title: 'Ateliers van makers'
         link: '/studios?type=maker,verkoop'
       -
         id: home-2-cards-cards-4
+        image: home/tegel-stookservice.jpg
         title: Stookservice
         link: '/studios?faciliteit=stookservice'
       -
         id: home-2-cards-cards-5
+        image: home/tegel-agenda.jpg
         title: Agenda
         link: /agenda
       -
         id: home-2-cards-cards-6
+        image: home/tegel-voor-beginners.jpg
         title: 'Voor beginners'
         link: '/workshops?niveau=beginner'
   -
