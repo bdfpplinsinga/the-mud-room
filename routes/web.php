@@ -32,3 +32,6 @@ Route::get('studios/{slug}/claimen', [\App\Http\Controllers\ClaimController::cla
 Route::get('claimen/bevestigen/{submission}', [\App\Http\Controllers\ClaimController::class, 'verify'])
     ->middleware('signed')
     ->name('claim.verify');
+
+// "Zet in je agenda": een event als .ics-bestand.
+Route::get('agenda/{slug}/agenda.ics', \App\Http\Controllers\AgendaIcsController::class)->name('agenda.ics');

@@ -1,6 +1,36 @@
+{{#
+    Detailpagina van een event. Opgebouwd als event, niet als tekstpagina:
+    kop met een rustige regel voor datum, tijd en plaats, foto, en rechts een infokaart (wanneer, waar, toegang, agenda-knoppen)
+    met daaronder de organisator. Links de beschrijving en meer events van dezelfde studio.
+#}}
 {{ if studio:demo }}
     {{ partial:demo_notice soort="event" }}
 {{ /if }}
+
+{{# Datums en tijden één keer uitrekenen. #}}
+{{ multi_day = einde && (einde | format('Y-m-d')) != (start | format('Y-m-d')) }}
+{{ is_past = (einde ?? start) | is_past }}
+{{ date_short = start | iso_format('dd D MMMM YYYY') | replace('.', '') }}
+{{ if multi_day }}
+    {{ date_short = (start | iso_format('dd D MMMM') | replace('.', '')) + ' tot ' + (einde | iso_format('dd D MMMM YYYY') | replace('.', '')) }}
+{{ /if }}
+{{ date_long = start | iso_format('dddd D MMMM YYYY') }}
+{{ if multi_day }}
+    {{ date_long = (start | iso_format('dddd D MMMM')) + ' tot ' + (einde | iso_format('dddd D MMMM YYYY')) }}
+{{ /if }}
+{{ time_label = tijden }}
+{{ if !tijden && einde && !multi_day }}
+    {{ time_label = (start | format('H.i')) + ' tot ' + (einde | format('H.i')) + ' uur' }}
+{{ /if }}
+{{ venue = locatie ?? studio:title }}
+{{ route_query = [venue, adres, plaats] | filter_empty | join(' ') | urlencode }}
+{{ price_label = prijs }}
+{{ if gratis }}
+    {{ price_label = 'Gratis toegang' }}
+{{ /if }}
+{{ gcal_end = einde ?? start }}
+{{ gcal_dates = (start | format('Ymd\THis')) + '/' + (gcal_end | format('Ymd\THis')) }}
+{{ gcal_location = [venue, adres, plaats] | filter_empty | join(', ') }}
 
 <x-container class="pt-6">
     <x-breadcrumbs />
@@ -8,8 +38,8 @@
 
 <article>
     <x-section spacing="sm">
-        <x-container class="grid gap-12 lg:grid-cols-2">
-            <div>
+        <x-container>
+            <div class="max-w-3xl">
                 <div class="flex flex-wrap items-center gap-2">
                     {{ if soort }}
                         <x-tag>{{ soort:label }}</x-tag>
@@ -17,56 +47,174 @@
                     {{ if gratis }}
                         <x-tag :free="true">Gratis</x-tag>
                     {{ /if }}
+                    {{ if is_past }}
+                        <x-tag class="bg-ink text-surface">Afgelopen</x-tag>
+                    {{ /if }}
                 </div>
 
                 <x-heading as="h1" size="3xl" class="mt-3">{{ title }}</x-heading>
 
-                {{ if start }}
-                    <p class="mt-4 text-ink-muted">
-                        {{ start | iso_format('dddd D MMMM YYYY') }}
-                        {{ if einde && (einde | format('Y-m-d')) != (start | format('Y-m-d')) }}
-                            – {{ einde | iso_format('D MMMM YYYY') }}
-                        {{ /if }}
-                    </p>
-                {{ /if }}
-                {{ if tijden }}
-                    <p class="mt-1 text-ink-muted">{{ tijden }}</p>
-                {{ /if }}
+                <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-ink-muted">
+                    <p class="inline-flex items-center gap-1.5"><x-icon name="calendar-days" size="sm" /><time datetime="{{ start | format('Y-m-d') }}">{{ date_short }}</time></p>
+                    {{ if time_label }}
+                        <p class="inline-flex items-center gap-1.5"><x-icon name="clock" size="sm" />{{ time_label }}</p>
+                    {{ /if }}
+                    {{ if plaats }}
+                        <p class="inline-flex items-center gap-1.5"><x-icon name="map-pin" size="sm" />{{ plaats }}</p>
+                    {{ /if }}
+                </div>
+            </div>
+        </x-container>
 
-                {{ if locatie || adres || plaats }}
-                    <address class="mt-1 text-ink-muted not-italic">
-                        {{ [locatie, adres] | filter_empty | join(', ') }}{{ if locatie || adres }}<br>{{ /if }}
-                        {{ plaats }}{{ if provincie }}, {{ provincie:label }}{{ /if }}
-                    </address>
+        {{ if image }}
+            <x-container class="mt-10">
+                <div class="aspect-video overflow-hidden rounded-2xl">
+                    <x-picture :image="image" cover eager sizes="(min-width: 1280px) 1280px, 100vw" />
+                </div>
+            </x-container>
+        {{ /if }}
+    </x-section>
+
+    <x-section spacing="none" class="pb-12 md:pb-20">
+        <x-container class="grid gap-12 lg:grid-cols-3">
+            <div class="space-y-12 lg:col-span-2">
+                {{ if is_past }}
+                    <p class="rounded-xl bg-surface-muted p-4 text-ink-muted ring-1 ring-ink/10">Dit event is al geweest. Kijk in de <a href="/agenda" class="text-accent underline underline-offset-4 hover:no-underline">agenda</a> voor wat er nog komt.</p>
                 {{ /if }}
 
                 {{ if beschrijving }}
-                    <p class="mt-6 max-w-prose text-lg">{{ beschrijving | nl2br }}</p>
-                {{ /if }}
-
-                {{ if studio }}
-                    <p class="mt-2 text-sm text-ink-muted">
-                        Georganiseerd door <a href="{{ studio:url }}" class="text-accent underline underline-offset-4 hover:no-underline">{{ studio:title }}</a>
-                    </p>
-                {{ elseif organisator }}
-                    <p class="mt-2 text-sm text-ink-muted">Georganiseerd door {{ organisator }}</p>
-                {{ /if }}
-
-                {{ if link }}
-                    <div class="mt-6">
-                        <a href="{{ link }}" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-contrast transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" target="_blank" rel="noopener noreferrer">
-                            Meer informatie
-                            <x-icon name="arrow-top-right-on-square" size="sm" />
-                        </a>
+                    <div>
+                        <h2 class="mb-3 text-xl font-semibold">Over dit event</h2>
+                        <p class="max-w-prose text-lg text-ink-muted">{{ beschrijving | nl2br }}</p>
                     </div>
+                {{ /if }}
+
+                {{# Meer komende events van dezelfde studio, zonder dit event. #}}
+                {{ if studio }}
+                    {{ current_id = id }}
+                    {{ studio_id = studio:id }}
+                    {{ studio_title = studio:title }}
+                    {{ collection:agenda :studio:is="studio_id" id:not="{{ current_id }}" start:is_after="today" sort="start:asc" limit="4" as="evs" }}
+                        {{ if evs }}
+                            <div>
+                                <h2 class="mb-6 text-xl font-semibold">Meer van {{ studio_title }}</h2>
+                                <ul class="grid gap-6 sm:grid-cols-2">
+                                    {{ evs }}
+                                        <li>{{ partial:cards/event }}</li>
+                                    {{ /evs }}
+                                </ul>
+                            </div>
+                        {{ /if }}
+                    {{ /collection:agenda }}
                 {{ /if }}
             </div>
 
-            {{ if image }}
-                <div class="aspect-4/3 overflow-hidden rounded-2xl">
-                    <x-picture :image="image" cover eager sizes="(min-width: 1024px) 50vw, 100vw" />
+            <aside class="space-y-6 self-start">
+                {{# Infokaart #}}
+                <div class="rounded-2xl bg-surface-muted p-6 ring-1 ring-ink/10">
+                    <h2 class="font-semibold">Praktisch</h2>
+                    <dl class="mt-5 space-y-5">
+                        <div>
+                            <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="calendar-days" />Wanneer</dt>
+                            <dd class="pl-8">
+                                <time datetime="{{ start | format('Y-m-d\TH:i') }}" class="first-letter:uppercase">{{ date_long }}</time>
+                                {{ if time_label }}<br>{{ time_label }}{{ /if }}
+                            </dd>
+                        </div>
+                        {{ if venue || adres || plaats }}
+                            <div>
+                                <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="map-pin" />Waar</dt>
+                                <dd class="pl-8">
+                                    <address class="not-italic">
+                                        {{ if venue }}{{ venue }}<br>{{ /if }}
+                                        {{ if adres }}{{ adres }}<br>{{ /if }}
+                                        {{ plaats }}
+                                    </address>
+                                    {{ if adres && !studio:demo }}
+                                        <a href="https://www.google.com/maps/search/?api=1&query={{ route_query }}" class="mt-1 inline-block text-sm text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">Route plannen</a>
+                                    {{ /if }}
+                                </dd>
+                            </div>
+                        {{ /if }}
+                        {{ if price_label }}
+                            <div>
+                                <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="currency-euro" />Toegang</dt>
+                                <dd class="pl-8">{{ price_label }}</dd>
+                            </div>
+                        {{ /if }}
+                    </dl>
+
+                    {{ if !is_past }}
+                        <div class="mt-6 space-y-3 border-t border-ink/10 pt-6">
+                            <x-button :href="url + '/agenda.ics'" variant="primary" class="w-full" download>
+                                <x-icon name="calendar-days" size="sm" />
+                                Zet in je agenda
+                            </x-button>
+                            <p class="text-center text-sm text-ink-muted">
+                                of via <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text={{ title | urlencode }}&dates={{ gcal_dates }}&ctz=Europe/Amsterdam&location={{ gcal_location | urlencode }}&details={{ permalink | urlencode }}" class="text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">Google Agenda</a>
+                            </p>
+                            {{ if link && !studio:demo }}
+                                <x-button :href="link" variant="ghost" class="w-full">
+                                    Meer informatie
+                                    <x-icon name="arrow-top-right-on-square" size="sm" />
+                                </x-button>
+                            {{ /if }}
+                        </div>
+                    {{ /if }}
                 </div>
-            {{ /if }}
+
+                {{# Organisator #}}
+                {{ if studio }}
+                    <div class="group relative flex items-center gap-4 rounded-2xl bg-surface p-4 ring-1 ring-ink/10 transition-shadow hover:shadow-lg hover:shadow-ink/10 has-focus-visible:ring-2 has-focus-visible:ring-primary">
+                        <div class="size-16 shrink-0 overflow-hidden rounded-xl bg-surface-muted">
+                            {{ if studio:image }}
+                                <x-picture :image="studio:image" cover sizes="64px" alt="" class="size-full" />
+                            {{ else }}
+                                <x-placeholder />
+                            {{ /if }}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-sm text-ink-muted">Georganiseerd door</p>
+                            <a href="{{ studio:url }}" class="font-semibold group-hover:underline group-hover:underline-offset-4 focus-visible:outline-none after:absolute after:inset-0">{{ studio:title }}</a>
+                            {{ if studio:plaats }}
+                                <p class="text-sm text-ink-muted">{{ studio:plaats }}</p>
+                            {{ /if }}
+                        </div>
+                        <x-icon name="arrow-right" size="sm" class="ml-auto text-ink-muted transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                {{ elseif organisator }}
+                    <div class="rounded-2xl bg-surface p-4 ring-1 ring-ink/10">
+                        <p class="text-sm text-ink-muted">Georganiseerd door</p>
+                        <p class="font-semibold">{{ organisator }}</p>
+                    </div>
+                {{ /if }}
+            </aside>
         </x-container>
     </x-section>
 </article>
+
+{{# Event-gegevens voor zoekmachines (schema.org Event). Niet voor de voorbeeldstudio. #}}
+{{ if !studio:demo }}
+    {{ organizer_name = studio:title ?? organisator }}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": {{ title | to_json }},
+        "startDate": "{{ start | format('Y-m-d\TH:i') }}",
+        {{ if einde }}"endDate": "{{ einde | format('Y-m-d\TH:i') }}",{{ /if }}
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        {{ if beschrijving }}"description": {{ beschrijving | to_json }},{{ /if }}
+        {{ if image }}"image": "{{ image:permalink }}",{{ /if }}
+        {{ if organizer_name }}"organizer": { "@type": "Organization", "name": {{ organizer_name | to_json }}{{ if studio }}, "url": "{{ studio:permalink }}"{{ /if }} },{{ /if }}
+        {{ if gratis }}"isAccessibleForFree": true,{{ /if }}
+        "location": {
+            "@type": "Place",
+            "name": {{ (venue ?? plaats) | to_json }},
+            "address": { "@type": "PostalAddress", {{ if adres }}"streetAddress": {{ adres | to_json }}, {{ /if }}"addressLocality": {{ plaats | to_json }}, "addressCountry": "NL" }
+        },
+        "url": "{{ permalink }}"
+    }
+    </script>
+{{ /if }}
