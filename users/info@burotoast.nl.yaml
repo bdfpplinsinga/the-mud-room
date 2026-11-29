@@ -1,3 +1,7 @@
 super: true
 id: bc14b207-cc9f-4dea-b16c-bbb9b3fce201
 password_hash: $2y$12$gk1HWDcqQKRsV0ZbA/LmBOgrKpAHidyFTv59MDtOg6SwtHdJj1cVO
+preferences:
+  collections:
+    news:
+      view: list
