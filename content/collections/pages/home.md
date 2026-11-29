@@ -67,7 +67,7 @@ page_builder:
         link: /agenda
       -
         id: home-2-cards-cards-6
-        image: home/tegel-voor-beginners.jpg
+        image: home/tegel-voor-beginners-v2.jpg
         title: 'Voor beginners'
         link: '/workshops?niveau=beginner'
   -
