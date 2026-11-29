@@ -1,3 +1,7 @@
+{{ if demo }}
+    {{ partial:demo_notice soort="studio" }}
+{{ /if }}
+
 <x-container class="pt-6">
     <x-breadcrumbs />
 </x-container>
@@ -5,34 +9,26 @@
 <article>
     <x-section spacing="sm">
         <x-container>
-            {{ if types }}
-                <ul class="flex flex-wrap gap-2" aria-label="Type">
-                    {{ types }}
-                        <li><x-tag>{{ label }}</x-tag></li>
-                    {{ /types }}
-                </ul>
+            {{# Rustige kop: alleen het hoofdtype als bovenkop; aanbod en faciliteiten staan lager op de pagina. #}}
+            {{ first_type = types | first }}
+            {{ if first_type }}
+                <p class="text-sm font-semibold tracking-wide text-accent uppercase">{{ first_type:label }}</p>
             {{ /if }}
 
-            <x-heading as="h1" size="3xl" class="mt-3">{{ title }}</x-heading>
+            <x-heading as="h1" size="3xl" class="mt-2">{{ title }}</x-heading>
 
-            {{ if claim == 'geclaimd' }}
-                <p class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1 text-sm font-medium text-success">
-                    <x-icon name="shield-check" size="sm" />
-                    Geverifieerd: beheerd door de studio zelf
+            <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-ink-muted">
+                <p class="inline-flex items-center gap-1.5">
+                    <x-icon name="map-pin" size="sm" />
+                    {{ plaats }}{{ if provincie && provincie:label != plaats }}, {{ provincie:label }}{{ /if }}
                 </p>
-            {{ /if }}
-
-            <p class="mt-2 text-ink-muted">
-                {{ plaats }}{{ if provincie }}, {{ provincie:label }}{{ /if }}
-            </p>
-
-            {{ if faciliteiten }}
-                <ul class="mt-4 flex flex-wrap gap-2" aria-label="Faciliteiten">
-                    {{ faciliteiten }}
-                        <li><x-tag>{{ label }}</x-tag></li>
-                    {{ /faciliteiten }}
-                </ul>
-            {{ /if }}
+                {{ if claim == 'geclaimd' }}
+                    <p class="inline-flex items-center gap-1.5 text-ink">
+                        <x-icon name="shield-check" size="sm" class="text-success" />
+                        Geverifieerd: beheerd door de studio zelf
+                    </p>
+                {{ /if }}
+            </div>
         </x-container>
 
         {{ if image }}
@@ -54,17 +50,71 @@
                     </div>
                 {{ /if }}
 
+                {{ if types || faciliteiten }}
+                    <div class="grid gap-8 sm:grid-cols-2">
+                        {{ if types }}
+                            <div>
+                                <h2 class="mb-4 text-xl font-semibold">Aanbod</h2>
+                                <ul class="space-y-2">
+                                    {{ types }}
+                                        <li class="flex items-center gap-2"><x-icon name="check" size="sm" class="text-success" />{{ label }}</li>
+                                    {{ /types }}
+                                </ul>
+                            </div>
+                        {{ /if }}
+                        {{ if faciliteiten }}
+                            <div>
+                                <h2 class="mb-4 text-xl font-semibold">Faciliteiten</h2>
+                                <ul class="space-y-2">
+                                    {{ faciliteiten }}
+                                        <li class="flex items-center gap-2"><x-icon name="check" size="sm" class="text-success" />{{ label }}</li>
+                                    {{ /faciliteiten }}
+                                </ul>
+                            </div>
+                        {{ /if }}
+                    </div>
+                {{ /if }}
+
                 {{# Workshops van deze studio (gefilterd op studio-ID) #}}
                 {{ collection:workshops :studio:is="id" limit="6" as="ws" }}
                     {{ if ws }}
-                        <h2 class="mb-6 text-xl font-semibold">Workshops</h2>
-                        <ul class="grid gap-6 sm:grid-cols-2">
-                            {{ ws }}
-                                <li>{{ partial:cards/workshop }}</li>
-                            {{ /ws }}
-                        </ul>
+                        <div>
+                            <h2 class="mb-6 text-xl font-semibold">Workshops</h2>
+                            <ul class="grid gap-6 sm:grid-cols-2">
+                                {{ ws }}
+                                    <li>{{ partial:cards/workshop }}</li>
+                                {{ /ws }}
+                            </ul>
+                        </div>
                     {{ /if }}
                 {{ /collection:workshops }}
+
+                {{# Komende events van deze studio #}}
+                {{ collection:agenda :studio:is="id" start:is_after="today" sort="start:asc" limit="4" as="evs" }}
+                    {{ if evs }}
+                        <div>
+                            <h2 class="mb-6 text-xl font-semibold">In de agenda</h2>
+                            <ul class="grid gap-6 sm:grid-cols-2">
+                                {{ evs }}
+                                    <li>{{ partial:cards/event }}</li>
+                                {{ /evs }}
+                            </ul>
+                        </div>
+                    {{ /if }}
+                {{ /collection:agenda }}
+
+                {{ if images }}
+                    <div>
+                        <h2 class="mb-6 text-xl font-semibold">Foto's</h2>
+                        <ul class="grid grid-cols-2 gap-4 md:grid-cols-3">
+                            {{ images }}
+                                <li class="aspect-square overflow-hidden rounded-lg">
+                                    <x-picture :image="url" cover sizes="(min-width: 1024px) 22vw, (min-width: 768px) 33vw, 50vw" />
+                                </li>
+                            {{ /images }}
+                        </ul>
+                    </div>
+                {{ /if }}
             </div>
 
             <aside class="self-start rounded-2xl bg-surface-muted p-6 ring-1 ring-ink/10">
@@ -72,38 +122,56 @@
                 {{ website_label = website | replace('https://', '') | replace('http://', '') | replace('www.', '') | remove_right('/') }}
                 <dl class="mt-5 space-y-5">
                     {{ if adres || plaats }}
-                        <div class="flex gap-3">
-                            <x-icon name="map-pin" class="mt-0.5 text-ink-muted" />
-                            <div>
-                                <dt class="text-sm text-ink-muted">Adres</dt>
-                                <dd>
-                                    <address class="not-italic">
-                                        {{ if adres }}{{ adres }}<br>{{ /if }}
-                                        {{ if postcode }}{{ postcode }} {{ /if }}{{ plaats }}
-                                    </address>
-                                    {{ if adres }}
-                                        <a href="https://www.google.com/maps/search/?api=1&query={{ [title, adres, plaats] | join(' ') | urlencode }}" class="mt-1 inline-block text-sm text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">Route plannen</a>
-                                    {{ /if }}
-                                </dd>
-                            </div>
+                        <div>
+                            <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="map-pin" />Adres</dt>
+                            <dd class="pl-8">
+                                <address class="not-italic">
+                                    {{ if adres }}{{ adres }}<br>{{ /if }}
+                                    {{ if postcode }}{{ postcode }} {{ /if }}{{ plaats }}
+                                </address>
+                                {{ if adres && !demo }}
+                                    <a href="https://www.google.com/maps/search/?api=1&query={{ [title, adres, plaats] | join(' ') | urlencode }}" class="mt-1 inline-block text-sm text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">Route plannen</a>
+                                {{ /if }}
+                            </dd>
+                        </div>
+                    {{ /if }}
+                    {{ if openingstijden || openingstijden_toelichting }}
+                        <div>
+                            <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="clock" />Openingstijden</dt>
+                            <dd class="pl-8">
+                                {{ if openingstijden }}
+                                    <table class="w-full text-left">
+                                        <tbody>
+                                            {{ openingstijden }}
+                                                <tr>
+                                                    <th scope="row" class="py-0.5 pr-3 align-top font-normal">{{ dagen }}</th>
+                                                    <td class="py-0.5 align-top">{{ tijden }}</td>
+                                                </tr>
+                                            {{ /openingstijden }}
+                                        </tbody>
+                                    </table>
+                                {{ /if }}
+                                {{ if openingstijden_toelichting }}
+                                    <p class="mt-1 text-sm text-ink-muted">{{ openingstijden_toelichting }}</p>
+                                {{ /if }}
+                            </dd>
                         </div>
                     {{ /if }}
                     {{ if website }}
-                        <div class="flex gap-3">
-                            <x-icon name="globe-alt" class="mt-0.5 text-ink-muted" />
-                            <div class="min-w-0">
-                                <dt class="text-sm text-ink-muted">Website</dt>
-                                <dd><a href="{{ website }}" class="break-all text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">{{ website_label }}</a></dd>
-                            </div>
+                        <div>
+                            <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="globe-alt" />Website</dt>
+                            <dd class="pl-8"><a href="{{ website }}" class="break-all text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">{{ website_label }}</a></dd>
                         </div>
                     {{ /if }}
                     {{ if instagram }}
-                        <div class="flex gap-3">
-                            <x-icon name="instagram" variant="socials" class="mt-0.5 text-ink-muted" />
-                            <div class="min-w-0">
-                                <dt class="text-sm text-ink-muted">Instagram</dt>
-                                <dd><a href="https://instagram.com/{{ instagram }}" class="break-all text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">@{{ instagram }}</a></dd>
-                            </div>
+                        <div>
+                            <dt class="flex items-center gap-3 text-sm text-ink-muted"><x-icon name="instagram" variant="socials" />Instagram</dt>
+                            {{# Bij de voorbeeldstudio geen link: het account bestaat niet (of is van een ander). #}}
+                            {{ if demo }}
+                                <dd class="break-all pl-8">@{{ instagram }}</dd>
+                            {{ else }}
+                                <dd class="pl-8"><a href="https://instagram.com/{{ instagram }}" class="break-all text-accent underline underline-offset-4 hover:no-underline" target="_blank" rel="noopener noreferrer">@{{ instagram }}</a></dd>
+                            {{ /if }}
                         </div>
                     {{ /if }}
                 </dl>
