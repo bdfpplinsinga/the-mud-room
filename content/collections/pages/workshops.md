@@ -31,7 +31,7 @@ page_builder:
         content:
           -
             type: text
-            text: 'Zet ze gratis op The Mud Room. Boeken gaat via je eigen site.'
+            text: 'Deel wat je weet met andere kleiliefhebbers. Zet je workshops gratis op The Mud Room, boeken gaat via je eigen site.'
     buttons:
       -
         id: workshops-2-call_to_action-buttons-1

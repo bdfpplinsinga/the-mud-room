@@ -17,7 +17,7 @@ tree:
         entry: nieuws
   -
     id: footer-voor-studios
-    title: "Voor studio's"
+    title: 'Voor makers'
     children:
       -
         id: footer-aanmelden

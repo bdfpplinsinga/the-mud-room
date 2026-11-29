@@ -18,7 +18,7 @@ page_builder:
         content:
           -
             type: text
-            text: "Ateliers van makers, studio's, workshops en keramiekmarkten in heel Nederland."
+            text: "Een keramiek-community van makers, voor makers en natuurlijk voor liefhebbers. Vind ateliers, studio's, workshops en markten in heel Nederland."
     quick_links:
       -
         id: home-1-search-quick_links-1
@@ -101,7 +101,7 @@ page_builder:
     type: latest_entries
     enabled: true
     background: muted
-    heading: 'Ateliers om te bezoeken'
+    heading: 'Bij makers op bezoek'
     text:
       -
         type: paragraph
@@ -122,7 +122,7 @@ page_builder:
     type: latest_entries
     enabled: true
     background: none
-    heading: 'Nieuw op The Mud Room'
+    heading: 'Nieuw in de community'
     collection: studios
     sort: nieuwste
     buttons:
@@ -136,23 +136,23 @@ page_builder:
     type: call_to_action
     enabled: true
     background: primary
-    heading: 'Heb je een studio?'
+    heading: 'Maak je zelf keramiek?'
     text:
       -
         type: paragraph
         content:
           -
             type: text
-            text: 'Grote kans dat je er al op staat. Claim je profiel, vul het aan en zet je workshops en open dagen erbij. Gratis.'
+            text: 'Dan hoor je erbij. Grote kans dat je atelier of studio er al op staat: claim je profiel, vul het aan en zet je workshops en open dagen erbij. Gratis.'
     buttons:
       -
         id: home-7-call_to_action-buttons-1
-        label: 'Zoek je studio'
+        label: 'Zoek je atelier of studio'
         link: /studios
         variant: secondary
       -
         id: home-7-call_to_action-buttons-2
-        label: 'Meld een nieuwe studio aan'
+        label: 'Meld je atelier of studio aan'
         link: /aanmelden/studio
         variant: ghost
   -
@@ -180,8 +180,8 @@ page_builder:
         content:
           -
             type: text
-            text: 'Markten, open ateliers en nieuwe workshops bij jou in de buurt.'
-meta_description: "Vind ateliers van keramisten, keramiekstudio's, workshops en keramiekmarkten in heel Nederland."
+            text: 'Markten, open ateliers, nieuwe workshops en verhalen van makers, bij jou in de buurt.'
+meta_description: "Keramiek-community van makers, voor makers en liefhebbers. Vind ateliers, studio's, workshops en markten in heel Nederland."
 seo:
-  description: "Vind ateliers van keramisten, keramiekstudio's, workshops en keramiekmarkten in heel Nederland."
+  description: "Keramiek-community van makers, voor makers en liefhebbers. Vind ateliers, studio's, workshops en markten in heel Nederland."
 ---

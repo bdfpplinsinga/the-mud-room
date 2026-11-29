@@ -31,7 +31,7 @@ page_builder:
         content:
           -
             type: text
-            text: 'Markt, open atelier, expositie of stookdag: zet het gratis in de agenda.'
+            text: 'Markt, open atelier, expositie of stookdag: zet het gratis in de agenda, zodat makers en liefhebbers elkaar vinden.'
     buttons:
       -
         id: agenda-2-call_to_action-buttons-1

@@ -8,7 +8,7 @@ page_builder:
     type: hero
     enabled: true
     background: none
-    heading: 'Zet keramiek op de kaart'
+    heading: 'Doe mee met The Mud Room'
     heading_level: h1
     text:
       -
@@ -16,7 +16,7 @@ page_builder:
         content:
           -
             type: text
-            text: 'Meld gratis je studio aan, claim je bestaande profiel of zet een keramiekmarkt of ander event in de agenda. Ook als je geen studio hebt.'
+            text: 'The Mud Room is van en voor makers. Meld gratis je atelier of studio aan, claim je bestaande profiel of zet een keramiekmarkt of ander event in de agenda. Ook als je geen studio hebt.'
   -
     id: aanmelden-2-cards
     type: cards
@@ -71,7 +71,7 @@ page_builder:
     type: features
     enabled: true
     background: none
-    heading: 'Wat je krijgt'
+    heading: 'Wat het je oplevert'
     items:
       -
         id: aanmelden-4-features-items-1
@@ -82,7 +82,7 @@ page_builder:
         id: aanmelden-4-features-items-2
         icon: map-pin
         title: 'Gevonden worden'
-        description: 'Bezoekers zoeken op plaats en aanbod, in heel Nederland.'
+        description: 'Liefhebbers en andere makers zoeken op plaats en aanbod, in heel Nederland.'
       -
         id: aanmelden-4-features-items-3
         icon: calendar-days
@@ -109,7 +109,7 @@ page_builder:
             content:
               -
                 type: text
-                text: 'Niets. Een profiel, een claim en het aanmelden van events zijn gratis.'
+                text: 'Niets. Een profiel, een claim en het aanmelden van events zijn gratis. The Mud Room is een community, geen verkoopplatform: we vragen ook geen commissie.'
       -
         id: aanmelden-5-faq-items-2
         question: 'Mijn studio staat er al op. Hoe kan dat?'
@@ -150,7 +150,7 @@ page_builder:
               -
                 type: text
                 text: 'Workshops horen bij een studio. Meld je studio aan of claim hem, en stuur ons je workshops via het contactformulier. We zetten ze bij je profiel.'
-meta_description: 'Meld je keramiekstudio gratis aan, claim je profiel of zet een keramiekmarkt of event in de agenda.'
+meta_description: 'Doe mee met de keramiek-community: meld je atelier of studio gratis aan, claim je profiel of zet een markt of event in de agenda.'
 seo:
-  description: 'Meld je keramiekstudio gratis aan, claim je profiel of zet een keramiekmarkt of event in de agenda.'
+  description: 'Doe mee met de keramiek-community: meld je atelier of studio gratis aan, claim je profiel of zet een markt of event in de agenda.'
 ---

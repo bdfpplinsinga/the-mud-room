@@ -10,7 +10,7 @@ page_builder:
     background: none
     heading: "Ateliers en keramiekstudio's in heel Nederland"
     heading_level: h1
-    intro: 'Van het atelier van een keramist waar je mooi handgemaakt werk vindt, tot een studio waar je zelf leert draaien. Filter op type om te vinden wat je zoekt.'
+    intro: 'Achter elk profiel zit een maker of een plek waar mensen samen met klei werken. Van het atelier van een keramist met handgemaakt werk tot een studio waar je zelf leert draaien. Filter op type om te vinden wat je zoekt.'
     collection: studios
     filters:
       - type
@@ -25,14 +25,14 @@ page_builder:
     type: call_to_action
     enabled: true
     background: muted
-    heading: 'Staat jouw studio er nog niet tussen?'
+    heading: 'Hoort jouw atelier of studio er ook bij?'
     text:
       -
         type: paragraph
         content:
           -
             type: text
-            text: 'Meld je gratis aan. Staat je studio er al wel op, dan kun je het profiel claimen en aanvullen.'
+            text: 'Meld je gratis aan en word deel van de community. Staat je plek er al op, claim dan je profiel en vul het zelf aan.'
     buttons:
       -
         id: studios-2-call_to_action-buttons-1

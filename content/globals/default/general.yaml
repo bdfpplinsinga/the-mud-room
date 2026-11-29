@@ -1,7 +1,7 @@
-footer_text: 'Alles over keramiek in Nederland: studio''s, workshops, open ateliers en markten.'
+footer_text: 'Een keramiek-community van makers, voor makers en liefhebbers. Ateliers, studio''s, workshops en markten in heel Nederland.'
 buttons:
   -
     id: hb-aanmelden
-    label: 'Meld je studio aan'
+    label: 'Doe mee'
     variant: secondary
     link: /aanmelden

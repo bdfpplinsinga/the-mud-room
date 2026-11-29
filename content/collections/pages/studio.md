@@ -8,7 +8,7 @@ page_builder:
     type: form
     enabled: true
     background: none
-    heading: 'Meld je studio aan'
+    heading: 'Meld je atelier of studio aan'
     heading_level: h1
     text:
       -
@@ -30,7 +30,7 @@ page_builder:
             text: '.'
     form: studio_aanmelden
     success_message: 'Bedankt voor je aanmelding! We bekijken hem en laten binnen een paar dagen van ons horen.'
-meta_description: 'Meld je keramiekstudio, atelier of werkplaats gratis aan op The Mud Room.'
+meta_description: 'Meld je atelier, keramiekstudio of werkplaats gratis aan bij de keramiek-community The Mud Room.'
 seo:
-  description: 'Meld je keramiekstudio, atelier of werkplaats gratis aan op The Mud Room.'
+  description: 'Meld je atelier, keramiekstudio of werkplaats gratis aan bij de keramiek-community The Mud Room.'
 ---
