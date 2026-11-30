@@ -5,3 +5,5 @@ preferences:
   collections:
     news:
       view: list
+    studios:
+      view: list
