@@ -2,4 +2,8 @@ roles:
   - maker
 name: 'Daniel Plinsinga'
 id: 61b1d8e2-6c96-4ba6-bac4-47aeae81468b
-password_hash: $2y$12$MnOJoIDkXsSHEhrsBHhrMethhnODCbAJDCBxdFyD2xmAlVSla5QPO
+password_hash: $2y$12$hsP.SPGHGCrV/1hVUT1QUubFCaL9RYGrjYd7Ku6sZXFDg45H3myo.
+preferences:
+  collections:
+    studios:
+      view: list
